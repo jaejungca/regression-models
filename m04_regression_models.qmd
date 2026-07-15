@@ -1,5 +1,5 @@
 ---
-title: "Module 4 — Regression Models"
+title: "Module 4 — Regression-Focused Methods"
 subtitle: "Applied Machine Learning for Marketing"
 author: "Jae Jung"
 date: today
