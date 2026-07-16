@@ -1,0 +1,196 @@
+---
+title: "A Comprehensive Taxonomy of Machine Learning Methods"
+subtitle: "A Structured Reference Guide for IBM 6540"
+author: "Jae Jung"
+date: "2026-07-15"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    toc-location: right-body
+    toc-title: "Table of Contents"
+    theme: cosmo
+    code-fold: true
+    highlight-style: github
+    number-sections: true
+    embed-resources: true
+execute: 
+  freeze: auto
+---
+
+# Introduction
+
+This document provides an organized, comprehensive taxonomy of popular Machine Learning (ML) methods. It categorizes algorithms by their learning paradigm (Supervised, Unsupervised, Ensemble, and Deep Learning) and optimization families, highlighting their primary use cases, strengths, and limitations.
+
+---
+
+# Supervised Learning
+
+Supervised learning algorithms build mathematical models from a training dataset that contains both the inputs (features) and the desired outputs (labels/targets).
+
+## Regression-Focused Methods
+These methods are primarily used to predict continuous numerical values (e.g., sales, temperature, stock prices).
+
+### 1. Linear Regression (OLS)
+* **Type:** Regression
+* **Description:** Models the relationship between a dependent variable and one or more independent variables using a straight linear boundary.
+* **Strengths:** Simple to implement, highly interpretable, fast training.
+* **Weaknesses:** Assumes a linear relationship, sensitive to outliers, struggles with multicollinearity.
+
+### 2. Regularized Linear Models (Ridge, Lasso, Elastic Net)
+* **Type:** Regression
+* **Description:** Introduces a penalty term to standard linear regression to prevent overfitting.
+    * **Ridge ($L_2$):** Shrinks coefficients toward zero, reducing variance.
+    * **Lasso ($L_1$):** Can shrink coefficients *completely* to zero, acting as automatic feature selection.
+    * **Elastic Net:** Combines both $L_1$ and $L_2$ penalties.
+* **Strengths:** Effectively handles datasets with high multicollinearity or more features than observations.
+* **Weaknesses:** Requires tuning of the regularization strength hyperparameter ($\alpha$ or $\lambda$).
+
+### 3. Polynomial Regression
+* **Type:** Regression
+* **Description:** An extension of linear regression that models non-linear relationships by squaring or cubing input features (e.g., $y = beta_0 + beta_1 x + beta_2 x^2$).
+* **Strengths:** Can model curved relationships while maintaining the simplicity of linear solvers.
+* **Weaknesses:** Prone to severe overfitting at higher polynomial degrees, especially near the boundaries of the data.
+
+---
+
+## Classification-Focused Methods
+These methods predict discrete categorical class labels (e.g., Spam vs. Not Spam, Customer Churn vs. Retention).
+
+### 1. Logistic Regression
+* **Type:** Classification
+* **Description:** Despite its name, it is a classification algorithm. It uses a logistic/sigmoid function to output a probability between 0 and 1, which is then mapped to a binary or multi-class label.
+* **Strengths:** Outputs well-calibrated probabilities, highly interpretable, fast.
+* **Weaknesses:** Assumes linear decision boundaries; struggles with complex, non-linear relationships without manual feature engineering.
+
+### 2. Naïve Bayes
+* **Type:** Classification
+* **Description:** A probabilistic classifier based on Bayes' Theorem. It operates under the "naïve" assumption of strong independence between every pair of features.
+* **Strengths:** Extremely fast, works remarkably well on high-dimensional text data (e.g., email filtering, sentiment analysis), requires minimal training data.
+* **Weaknesses:** The feature independence assumption rarely holds true in real-world data.
+
+### 3. Linear Discriminant Analysis (LDA)
+* **Type:** Classification & Dimensionality Reduction
+* **Description:** Projects features into a lower-dimensional space that maximizes the distance between the means of different classes while minimizing the variation within each class.
+* **Strengths:** Highly stable when classes are well-separated and sample sizes are small.
+* **Weaknesses:** Assumes normal distribution of features and equal covariance matrices across classes.
+
+---
+
+## Dual-Purpose Supervised Methods
+These versatile algorithms can handle both classification and regression tasks out-of-the-box.
+
+### 1. Decision Trees (CART)
+* **Type:** Classification & Regression
+* **Description:** Splits data recursively into branches based on feature values, creating a tree-like flowchart of decisions ending in leaf nodes.
+* **Strengths:** Highly visual, requires minimal data preprocessing (no scaling needed), handles both numerical and categorical data easily.
+* **Weaknesses:** Highly prone to overfitting (building trees that are too deep and specific), unstable (small changes in data can yield completely different trees).
+
+### 2. Support Vector Machines (SVM / SVR)
+* **Type:** Classification (SVM) & Regression (SVR)
+* **Description:** Finds the optimal hyperplane that maximizes the margin of separation between classes. For non-linear relationships, it uses the "kernel trick" to map data into higher-dimensional spaces.
+* **Strengths:** Powerful in high-dimensional spaces, robust against overfitting when using appropriate kernels.
+* **Weaknesses:** Computationally expensive on large datasets, difficult to fine-tune, functions as a "black box" (low interpretability).
+
+### 3. K-Nearest Neighbors (KNN / K-Nearest Means)
+* **Type:** Classification & Regression
+* **Description:** An instance-based ("lazy") learner. To predict a new data point, it looks at the $K$ closest data points in the training set and uses either a majority vote (classification) or average (regression).
+* **Strengths:** Simple to understand, no training phase required, adapts quickly to new data.
+* **Weaknesses:** Computationally expensive during prediction (must calculate distances to all points), highly sensitive to irrelevant features and the scale of the data (requires standardization).
+
+---
+
+# Unsupervised Learning
+
+Unsupervised algorithms work on unlabeled data to discover hidden patterns, underlying structures, or dense groupings without human-defined targets.
+
+## Clustering
+Methods designed to partition data into groups where items in the same group are more similar to each other than to those in other groups.
+
+### 1. K-Means Clustering
+* **Type:** Clustering
+* **Description:** Iteratively partitions data into $K$ pre-defined, non-overlapping clusters by minimizing the distance between data points and their respective cluster centroid.
+* **Strengths:** Simple, highly scalable, easy to implement.
+* **Weaknesses:** User must specify the number of clusters ($K$) upfront; highly sensitive to initial centroid placement and outliers.
+
+### 2. Hierarchical Clustering (Agglomerative / Divisive)
+* **Type:** Clustering
+* **Description:** Builds a tree of clusters (dendrogram) either by starting with individual points and merging them (bottom-up/agglomerative) or starting with one massive cluster and splitting it (top-down/divisive).
+* **Strengths:** Does not require pre-specifying the number of clusters, visualizes relationships via a dendrogram.
+* **Weaknesses:** High computational complexity ($O(n^3)$), making it impractical for large datasets.
+
+### 3. DBSCAN (Density-Based Spatial Clustering)
+* **Type:** Clustering
+* **Description:** Groups points together based on how closely packed they are (density), while marking points in low-density regions as outliers/noise.
+* **Strengths:** Can discover clusters of arbitrary shapes (unlike K-Means, which assumes spherical clusters), automatically identifies noise/outliers.
+* **Weaknesses:** Struggles with datasets of varying densities or highly high-dimensional spaces.
+
+## Dimensionality Reduction
+Used to compress datasets with vast numbers of features down to a core subset of variables while retaining as much information as possible.
+
+### 1. Principal Component Analysis (PCA)
+* **Type:** Dimensionality Reduction
+* **Description:** An unsupervised linear transformation that projects data onto a new coordinate system, creating a set of orthogonal (uncorrelated) variables called "principal components" that maximize variance.
+* **Strengths:** Greatly reduces multicollinearity, speeds up downstream algorithms, helps visualize high-dimensional data.
+* **Weaknesses:** The newly created principal components are linear combinations of features, rendering them highly difficult to interpret.
+
+---
+
+# Ensemble Methods
+
+Ensemble methods combine the predictions of multiple individual models (referred to as "weak learners") to create a single, highly robust, and accurate prediction engine ("strong learner").
+
+## 1. Bagging (Bootstrap Aggregating)
+* **Core Concept:** Trains multiple models in parallel on different random subsets (bootstrapped samples) of the training data. The final prediction is made via majority vote or mathematical average.
+* **Primary Method: Random Forest**
+    * **Description:** An ensemble of independent Decision Trees. Adds a layer of randomness by choosing a random subset of features at each split, ensuring trees remain uncorrelated.
+    * **Strengths:** Highly resistant to overfitting, robust to noisy data, provides a built-in metric for "feature importance."
+
+## 2. Boosting
+* **Core Concept:** Trains models sequentially rather than in parallel. Each subsequent model is deliberately designed to correct the errors made by its predecessors.
+* **Primary Methods:**
+    * **AdaBoost (Adaptive Boosting):** Progressively increases the weights of misclassified data points, forcing subsequent models to focus on hard-to-predict cases.
+    * **Gradient Boosting Machine (GBM):** Trains sequential models to predict the *residuals* (errors) of the previous step using gradient descent.
+    * **XGBoost (Extreme Gradient Boosting):** An ultra-optimized, highly scalable implementation of gradient boosting with built-in regularization ($L_1$/$L_2$).
+    * **LightGBM & CatBoost:** Modern iterations. LightGBM excels in execution speed on large datasets, while CatBoost is natively optimized for categorical variables.
+* **Strengths:** Consistently produces state-of-the-art predictive performance on structured (tabular) datasets.
+* **Weaknesses:** Susceptible to overfitting if not properly tuned, highly complex to configure, slower to train than bagging due to sequential execution.
+
+## 3. Stacking & Voting
+* **Core Concept:** Combines predictions from *heterogeneous* model families (e.g., combining a linear model, a neural network, and a decision tree).
+* **Primary Methods:**
+    * **Voting Classifier/Regressor:** Runs several models on the data and averages their outputs or counts votes.
+    * **Stacking (Stacked Generalization):** Trains multiple base models, collects their outputs, and uses those outputs as training features for a separate "meta-model" that makes the final prediction.
+
+---
+
+# Deep Learning (Neural Networks)
+
+Deep learning models leverage artificial neural networks consisting of multiple layers of interconnected nodes to automatically learn hierarchical features from raw, complex data.
+
+### 1. Multi-Layer Perceptrons (MLP / Feedforward Neural Networks)
+* **Description:** The foundational deep learning architecture, consisting of an input layer, one or more hidden layers, and an output layer. Information moves in only one direction (forward).
+* **Strengths:** Capable of approximating any non-linear function (Universal Approximation Theorem).
+* **Weaknesses:** Extremely parameter-heavy, easily overfits small datasets, acts as a complete "black box."
+
+### 2. Convolutional Neural Networks (CNNs)
+* **Description:** Specialized neural networks containing convolutional layers that apply spatial filters. Highly effective at capturing grid-like topologies.
+* **Primary Use Case:** Computer vision, image classification, object detection.
+
+### 3. Recurrent Neural Networks (RNNs / LSTMs / GRUs)
+* **Description:** Networks with feedback loops that allow information to persist, enabling the network to process sequential, time-dependent data.
+* **Primary Use Case:** Natural Language Processing (NLP), time-series forecasting, speech recognition.
+
+---
+
+# Optimization & Metaheuristic Algorithms
+
+These are search and global optimization frameworks rather than predictive machine learning models. They are frequently used *within* machine learning to optimize model architectures, weights, or feature selection.
+
+### 1. Genetic Algorithms (GA)
+* **Description:** Search heuristics inspired by Darwin's theory of natural evolution. It starts with a population of candidate solutions and "evolves" them over generations using operations like crossover (combining solutions), mutation (random modifications), and survival-of-the-fittest selection.
+* **Use Cases:** Feature selection (finding the optimal subset of variables), hyperparameter optimization.
+
+### 2. Particle Swarm Optimization (PSO)
+* **Description:** Inspired by the social behavior of bird flocking or fish schooling. Individual candidate solutions ("particles") move through a multi-dimensional search space, keeping track of their personal best position and the global best position to converge on the optimal solution.
+* **Use Cases:** Tuning weight coefficients in neural networks, routing optimization, search spaces with many local minima.
