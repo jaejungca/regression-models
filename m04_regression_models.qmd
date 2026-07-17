@@ -42,10 +42,10 @@ By the end of this notebook you will be able to:
 
 ```{r setup}
 #install.packages(
-  "https://cran.r-project.org/src/contrib/Archive/vip/vip_0.4.6.tar.gz",
-  repos = NULL,
-  type = "source"
-)
+#  "https://cran.r-project.org/src/contrib/Archive/vip/vip_0.4.6.tar.gz",
+#  repos = NULL,
+#  type = "source"
+#)
 library(tidymodels)
 library(tidyverse)
 library(glmnet) # Ridge, Lasso, Elastic Net engine
@@ -72,7 +72,7 @@ n <- 2500
 
 clv_data <- tibble(
   customer_id = paste0("CLV", str_pad(1:n, 5, pad = "0")),
-  age = round(rnorm(n, mean = 42, sd = 12)),
+  age = round(pmin(pmax(rnorm(n, mean = 42, sd = 12), 18), 85)),
   income = round(rlnorm(n, meanlog = 10.8, sdlog = 0.55)),
   tenure_months = round(pmax(1, rnorm(n, mean = 30, sd = 18))),
   num_products = sample(
@@ -82,8 +82,8 @@ clv_data <- tibble(
     prob = c(0.25, 0.30, 0.20, 0.12, 0.08, 0.05)
   ),
   freq_purchases = rpois(n, lambda = 8),
-  recency_days = round(pmax(0, rexp(n, rate = 1 / 30))),
-  avg_basket = round(rlnorm(n, meanlog = 4.0, sdlog = 0.45), 2),
+  recency_days = round(pmax(0, rexp(n, rate = 1 / 30))), # mean = 1/rate
+  avg_basket = round(rlnorm(n, meanlog = 4.0, sdlog = 0.45), 2), # $
   channel = sample(
     c("online", "in_store", "both"),
     n,
@@ -150,6 +150,28 @@ clv_data <- tibble(
 
 glimpse(clv_data)
 ```
+
+```{r}
+#| eval: false
+
+library(corrr)
+clv_data |>
+  select(
+    age,
+    income,
+    tenure_months,
+    num_products,
+    freq_purchases,
+    recency_days,
+    avg_basket,
+    promo_response,
+    annual_spend
+  ) |>
+  correlate() |>
+  shave() |>
+  fashion(2)
+```
+
 
 ## Exploratory Data Analysis
 
@@ -434,7 +456,9 @@ lasso_fit |>
 ```
 
 ::: {.callout-note title="Reading the coefficient path"}
-Each line in the path plot traces one predictor's coefficient as $\lambda$ increases from right (small penalty, near-OLS) to left (large penalty, all coefficients near zero). Predictors whose lines hit zero earliest are the least important — Lasso is performing variable selection automatically as the penalty grows.
+Each line in the path plot traces one predictor's coefficient as $\lambda$ increases from left (small penalty, near-OLS) to right (large penalty, all coefficients near zero). Predictors whose lines hit zero earliest are the least important — Lasso is performing variable selection automatically as the penalty grows.
+
+Predictors whose coefficients are driven to zero earlier tend to have weaker or more redundant contributions to the model, after accounting for the other predictors. However, this should not be interpreted as a perfect ranking of real-world importance, because correlated predictors, scaling, and sampling variation can affect which variables Lasso keeps or removes.
 :::
 
 ---
@@ -911,6 +935,3 @@ Using the variable importance plot and coefficient table from the tuned Lasso:
 
 ---
 
-```{r session-info}
-sessionInfo()
-```
