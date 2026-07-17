@@ -572,9 +572,18 @@ Predictors whose coefficients are driven to zero earlier tend to have weaker or 
 
 # Elastic Net
 
+Elastic Net is a hybrid regularization method that combines the penalties of both **Ridge ($L_2$)** and **Lasso ($L_1$)** regression. It is particularly useful when dealing with highly correlated features (multicollinearity) or when the number of predictors ($p$) is much larger than the number of observations ($n$).
+
+## The Elastic Net Formula
+
+The objective of Elastic Net is to find the coefficient vector $\beta$ that minimizes the following penalized loss function:
+
+$$\min_{\beta} \left\{ \frac{1}{2n} \sum_{i=1}^{n} \left( y_i - \beta_0 - \sum_{j=1}^{p} x_{ij} \beta_j \right)^2 + \lambda \left[ \frac{1 - \alpha}{2} \sum_{j=1}^{p} \beta_j^2 + \alpha \sum_{j=1}^{p} |\beta_j| \right] \right\}$$
+
+
 ## How Elastic Net Works
 
-Elastic Net blends the L1 (Lasso) and L2 (Ridge) penalties:
+Elastic Net blends the L2 (Ridge) and L1 (Lasso) penalties:
 
 $$\text{Elastic Net loss} = RSS + \lambda \left[ \frac{1-\alpha}{2} \sum_j \beta_j^2 + \alpha \sum_j |\beta_j| \right]$$
 

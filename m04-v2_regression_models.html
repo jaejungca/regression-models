@@ -3649,8 +3649,9 @@ window.Quarto = {
   </ul></li>
   <li><a href="#elastic-net" id="toc-elastic-net" class="nav-link" data-scroll-target="#elastic-net"><span class="header-section-number">7</span> Elastic Net</a>
   <ul>
-  <li><a href="#how-elastic-net-works" id="toc-how-elastic-net-works" class="nav-link" data-scroll-target="#how-elastic-net-works"><span class="header-section-number">7.1</span> How Elastic Net Works</a></li>
-  <li><a href="#fitting-elastic-net" id="toc-fitting-elastic-net" class="nav-link" data-scroll-target="#fitting-elastic-net"><span class="header-section-number">7.2</span> Fitting Elastic Net</a></li>
+  <li><a href="#the-elastic-net-formula" id="toc-the-elastic-net-formula" class="nav-link" data-scroll-target="#the-elastic-net-formula"><span class="header-section-number">7.1</span> The Elastic Net Formula</a></li>
+  <li><a href="#how-elastic-net-works" id="toc-how-elastic-net-works" class="nav-link" data-scroll-target="#how-elastic-net-works"><span class="header-section-number">7.2</span> How Elastic Net Works</a></li>
+  <li><a href="#fitting-elastic-net" id="toc-fitting-elastic-net" class="nav-link" data-scroll-target="#fitting-elastic-net"><span class="header-section-number">7.3</span> Fitting Elastic Net</a></li>
   </ul></li>
   <li><a href="#polynomial-regression" id="toc-polynomial-regression" class="nav-link" data-scroll-target="#polynomial-regression"><span class="header-section-number">8</span> Polynomial Regression</a>
   <ul>
@@ -3756,8 +3757,9 @@ window.Quarto = {
   </ul></li>
   <li><a href="#elastic-net" id="toc-elastic-net"><span class="header-section-number">7</span> Elastic Net</a>
   <ul>
-  <li><a href="#how-elastic-net-works" id="toc-how-elastic-net-works"><span class="header-section-number">7.1</span> How Elastic Net Works</a></li>
-  <li><a href="#fitting-elastic-net" id="toc-fitting-elastic-net"><span class="header-section-number">7.2</span> Fitting Elastic Net</a></li>
+  <li><a href="#the-elastic-net-formula" id="toc-the-elastic-net-formula"><span class="header-section-number">7.1</span> The Elastic Net Formula</a></li>
+  <li><a href="#how-elastic-net-works" id="toc-how-elastic-net-works"><span class="header-section-number">7.2</span> How Elastic Net Works</a></li>
+  <li><a href="#fitting-elastic-net" id="toc-fitting-elastic-net"><span class="header-section-number">7.3</span> Fitting Elastic Net</a></li>
   </ul></li>
   <li><a href="#polynomial-regression" id="toc-polynomial-regression"><span class="header-section-number">8</span> Polynomial Regression</a>
   <ul>
@@ -4555,9 +4557,15 @@ $ annual_spend   &lt;dbl&gt; 1167.60, 234.54, 329.73, 420.85, 726.28, 59.59, 459
 </section>
 <section id="elastic-net" class="level1" data-number="7">
 <h1 data-number="7"><span class="header-section-number">7</span> Elastic Net</h1>
-<section id="how-elastic-net-works" class="level2" data-number="7.1">
-<h2 data-number="7.1" class="anchored" data-anchor-id="how-elastic-net-works"><span class="header-section-number">7.1</span> How Elastic Net Works</h2>
-<p>Elastic Net blends the L1 (Lasso) and L2 (Ridge) penalties:</p>
+<p>Elastic Net is a hybrid regularization method that combines the penalties of both <strong>Ridge (<span class="math inline">\(L_2\)</span>)</strong> and <strong>Lasso (<span class="math inline">\(L_1\)</span>)</strong> regression. It is particularly useful when dealing with highly correlated features (multicollinearity) or when the number of predictors (<span class="math inline">\(p\)</span>) is much larger than the number of observations (<span class="math inline">\(n\)</span>).</p>
+<section id="the-elastic-net-formula" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="the-elastic-net-formula"><span class="header-section-number">7.1</span> The Elastic Net Formula</h2>
+<p>The objective of Elastic Net is to find the coefficient vector <span class="math inline">\(\beta\)</span> that minimizes the following penalized loss function:</p>
+<p><span class="math display">\[\min_{\beta} \left\{ \frac{1}{2n} \sum_{i=1}^{n} \left( y_i - \beta_0 - \sum_{j=1}^{p} x_{ij} \beta_j \right)^2 + \lambda \left[ \frac{1 - \alpha}{2} \sum_{j=1}^{p} \beta_j^2 + \alpha \sum_{j=1}^{p} |\beta_j| \right] \right\}\]</span></p>
+</section>
+<section id="how-elastic-net-works" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="how-elastic-net-works"><span class="header-section-number">7.2</span> How Elastic Net Works</h2>
+<p>Elastic Net blends the L2 (Ridge) and L1 (Lasso) penalties:</p>
 <p><span class="math display">\[\text{Elastic Net loss} = RSS + \lambda \left[ \frac{1-\alpha}{2} \sum_j \beta_j^2 + \alpha \sum_j |\beta_j| \right]\]</span></p>
 <p>where <span class="math inline">\(\alpha\)</span> is the <code>mixture</code> parameter in tidymodels. Setting <code>mixture = 0.5</code> gives equal weight to Ridge and Lasso penalties.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Key properties of Elastic Net">
@@ -4579,8 +4587,8 @@ $ annual_spend   &lt;dbl&gt; 1167.60, 234.54, 329.73, 420.85, 726.28, 59.59, 459
 </div>
 </div>
 </section>
-<section id="fitting-elastic-net" class="level2" data-number="7.2">
-<h2 data-number="7.2" class="anchored" data-anchor-id="fitting-elastic-net"><span class="header-section-number">7.2</span> Fitting Elastic Net</h2>
+<section id="fitting-elastic-net" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="fitting-elastic-net"><span class="header-section-number">7.3</span> Fitting Elastic Net</h2>
 <div class="cell">
 <details open class="code-fold">
 <summary>Code</summary>
@@ -6370,480 +6378,489 @@ loaded via a namespace (and not attached):
 <span id="cb48-572"><a href="#cb48-572" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb48-573"><a href="#cb48-573" aria-hidden="true" tabindex="-1"></a><span class="fu"># Elastic Net</span></span>
 <span id="cb48-574"><a href="#cb48-574" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-575"><a href="#cb48-575" aria-hidden="true" tabindex="-1"></a><span class="fu">## How Elastic Net Works</span></span>
+<span id="cb48-575"><a href="#cb48-575" aria-hidden="true" tabindex="-1"></a>Elastic Net is a hybrid regularization method that combines the penalties of both **Ridge ($L_2$)** and **Lasso ($L_1$)** regression. It is particularly useful when dealing with highly correlated features (multicollinearity) or when the number of predictors ($p$) is much larger than the number of observations ($n$).</span>
 <span id="cb48-576"><a href="#cb48-576" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-577"><a href="#cb48-577" aria-hidden="true" tabindex="-1"></a>Elastic Net blends the L1 (Lasso) and L2 (Ridge) penalties:</span>
+<span id="cb48-577"><a href="#cb48-577" aria-hidden="true" tabindex="-1"></a><span class="fu">## The Elastic Net Formula</span></span>
 <span id="cb48-578"><a href="#cb48-578" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-579"><a href="#cb48-579" aria-hidden="true" tabindex="-1"></a>$$\text{Elastic Net loss} = RSS + \lambda \left<span class="co">[</span><span class="ot"> \frac{1-\alpha}{2} \sum_j \beta_j^2 + \alpha \sum_j |\beta_j| \right</span><span class="co">]</span>$$</span>
+<span id="cb48-579"><a href="#cb48-579" aria-hidden="true" tabindex="-1"></a>The objective of Elastic Net is to find the coefficient vector $\beta$ that minimizes the following penalized loss function:</span>
 <span id="cb48-580"><a href="#cb48-580" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-581"><a href="#cb48-581" aria-hidden="true" tabindex="-1"></a>where $\alpha$ is the <span class="in">`mixture`</span> parameter in tidymodels. Setting <span class="in">`mixture = 0.5`</span> gives equal weight to Ridge and Lasso penalties.</span>
+<span id="cb48-581"><a href="#cb48-581" aria-hidden="true" tabindex="-1"></a>$$\min_{\beta} \left<span class="sc">\{</span> \frac{1}{2n} \sum_{i=1}^{n} \left( y_i - \beta_0 - \sum_{j=1}^{p} x_{ij} \beta_j \right)^2 + \lambda \left<span class="co">[</span><span class="ot"> \frac{1 - \alpha}{2} \sum_{j=1}^{p} \beta_j^2 + \alpha \sum_{j=1}^{p} |\beta_j| \right</span><span class="co">]</span> \right<span class="sc">\}</span>$$</span>
 <span id="cb48-582"><a href="#cb48-582" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-583"><a href="#cb48-583" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title=&quot;Key properties of Elastic Net&quot;}</span>
-<span id="cb48-584"><a href="#cb48-584" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Combines the best of both** — performs variable selection like Lasso while handling correlated predictors more gracefully like Ridge</span>
-<span id="cb48-585"><a href="#cb48-585" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Two hyperparameters**: <span class="in">`penalty`</span> ($\lambda$) and <span class="in">`mixture`</span> ($\alpha$)</span>
-<span id="cb48-586"><a href="#cb48-586" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Best when** you have many predictors, some correlated, and you want both selection and shrinkage</span>
-<span id="cb48-587"><a href="#cb48-587" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Often the **safe default** in marketing applications where predictor correlation is the norm</span>
-<span id="cb48-588"><a href="#cb48-588" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb48-583"><a href="#cb48-583" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-584"><a href="#cb48-584" aria-hidden="true" tabindex="-1"></a><span class="fu">## How Elastic Net Works</span></span>
+<span id="cb48-585"><a href="#cb48-585" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-586"><a href="#cb48-586" aria-hidden="true" tabindex="-1"></a>Elastic Net blends the L2 (Ridge) and L1 (Lasso) penalties:</span>
+<span id="cb48-587"><a href="#cb48-587" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-588"><a href="#cb48-588" aria-hidden="true" tabindex="-1"></a>$$\text{Elastic Net loss} = RSS + \lambda \left<span class="co">[</span><span class="ot"> \frac{1-\alpha}{2} \sum_j \beta_j^2 + \alpha \sum_j |\beta_j| \right</span><span class="co">]</span>$$</span>
 <span id="cb48-589"><a href="#cb48-589" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-590"><a href="#cb48-590" aria-hidden="true" tabindex="-1"></a><span class="fu">## Fitting Elastic Net</span></span>
+<span id="cb48-590"><a href="#cb48-590" aria-hidden="true" tabindex="-1"></a>where $\alpha$ is the <span class="in">`mixture`</span> parameter in tidymodels. Setting <span class="in">`mixture = 0.5`</span> gives equal weight to Ridge and Lasso penalties.</span>
 <span id="cb48-591"><a href="#cb48-591" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-592"><a href="#cb48-592" aria-hidden="true" tabindex="-1"></a><span class="in">```{r enet-fit}</span></span>
-<span id="cb48-593"><a href="#cb48-593" aria-hidden="true" tabindex="-1"></a>enet_spec <span class="ot">&lt;-</span> <span class="fu">linear_reg</span>(<span class="at">penalty =</span> <span class="fl">0.1</span>, <span class="at">mixture =</span> <span class="fl">0.5</span>) <span class="sc">|&gt;</span></span>
-<span id="cb48-594"><a href="#cb48-594" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_engine</span>(<span class="st">&quot;glmnet&quot;</span>)</span>
-<span id="cb48-595"><a href="#cb48-595" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-596"><a href="#cb48-596" aria-hidden="true" tabindex="-1"></a>enet_wf <span class="ot">&lt;-</span> <span class="fu">workflow</span>() <span class="sc">|&gt;</span></span>
-<span id="cb48-597"><a href="#cb48-597" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_recipe</span>(clv_rec) <span class="sc">|&gt;</span></span>
-<span id="cb48-598"><a href="#cb48-598" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_model</span>(enet_spec)</span>
-<span id="cb48-599"><a href="#cb48-599" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-600"><a href="#cb48-600" aria-hidden="true" tabindex="-1"></a>enet_fit <span class="ot">&lt;-</span> <span class="fu">fit</span>(enet_wf, <span class="at">data =</span> clv_train)</span>
-<span id="cb48-601"><a href="#cb48-601" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-602"><a href="#cb48-602" aria-hidden="true" tabindex="-1"></a><span class="co"># Coefficients</span></span>
-<span id="cb48-603"><a href="#cb48-603" aria-hidden="true" tabindex="-1"></a>enet_fit <span class="sc">|&gt;</span></span>
-<span id="cb48-604"><a href="#cb48-604" aria-hidden="true" tabindex="-1"></a>  <span class="fu">extract_fit_parsnip</span>() <span class="sc">|&gt;</span></span>
-<span id="cb48-605"><a href="#cb48-605" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>() <span class="sc">|&gt;</span></span>
-<span id="cb48-606"><a href="#cb48-606" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(term <span class="sc">!=</span> <span class="st">&quot;(Intercept)&quot;</span>) <span class="sc">|&gt;</span></span>
-<span id="cb48-607"><a href="#cb48-607" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(<span class="fu">abs</span>(estimate))) <span class="sc">|&gt;</span></span>
-<span id="cb48-608"><a href="#cb48-608" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">selected =</span> <span class="fu">if_else</span>(estimate <span class="sc">!=</span> <span class="dv">0</span>, <span class="st">&quot;✓ kept&quot;</span>, <span class="st">&quot;✗ zeroed&quot;</span>))</span>
-<span id="cb48-609"><a href="#cb48-609" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb48-592"><a href="#cb48-592" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title=&quot;Key properties of Elastic Net&quot;}</span>
+<span id="cb48-593"><a href="#cb48-593" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Combines the best of both** — performs variable selection like Lasso while handling correlated predictors more gracefully like Ridge</span>
+<span id="cb48-594"><a href="#cb48-594" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Two hyperparameters**: <span class="in">`penalty`</span> ($\lambda$) and <span class="in">`mixture`</span> ($\alpha$)</span>
+<span id="cb48-595"><a href="#cb48-595" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Best when** you have many predictors, some correlated, and you want both selection and shrinkage</span>
+<span id="cb48-596"><a href="#cb48-596" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Often the **safe default** in marketing applications where predictor correlation is the norm</span>
+<span id="cb48-597"><a href="#cb48-597" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb48-598"><a href="#cb48-598" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-599"><a href="#cb48-599" aria-hidden="true" tabindex="-1"></a><span class="fu">## Fitting Elastic Net</span></span>
+<span id="cb48-600"><a href="#cb48-600" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-601"><a href="#cb48-601" aria-hidden="true" tabindex="-1"></a><span class="in">```{r enet-fit}</span></span>
+<span id="cb48-602"><a href="#cb48-602" aria-hidden="true" tabindex="-1"></a>enet_spec <span class="ot">&lt;-</span> <span class="fu">linear_reg</span>(<span class="at">penalty =</span> <span class="fl">0.1</span>, <span class="at">mixture =</span> <span class="fl">0.5</span>) <span class="sc">|&gt;</span></span>
+<span id="cb48-603"><a href="#cb48-603" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_engine</span>(<span class="st">&quot;glmnet&quot;</span>)</span>
+<span id="cb48-604"><a href="#cb48-604" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-605"><a href="#cb48-605" aria-hidden="true" tabindex="-1"></a>enet_wf <span class="ot">&lt;-</span> <span class="fu">workflow</span>() <span class="sc">|&gt;</span></span>
+<span id="cb48-606"><a href="#cb48-606" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_recipe</span>(clv_rec) <span class="sc">|&gt;</span></span>
+<span id="cb48-607"><a href="#cb48-607" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_model</span>(enet_spec)</span>
+<span id="cb48-608"><a href="#cb48-608" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-609"><a href="#cb48-609" aria-hidden="true" tabindex="-1"></a>enet_fit <span class="ot">&lt;-</span> <span class="fu">fit</span>(enet_wf, <span class="at">data =</span> clv_train)</span>
 <span id="cb48-610"><a href="#cb48-610" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-611"><a href="#cb48-611" aria-hidden="true" tabindex="-1"></a><span class="in">```{r enet-metrics}</span></span>
-<span id="cb48-612"><a href="#cb48-612" aria-hidden="true" tabindex="-1"></a>enet_preds <span class="ot">&lt;-</span> <span class="fu">augment</span>(enet_fit, <span class="at">new_data =</span> clv_test)</span>
-<span id="cb48-613"><a href="#cb48-613" aria-hidden="true" tabindex="-1"></a>enet_metrics <span class="ot">&lt;-</span> enet_preds <span class="sc">|&gt;</span></span>
-<span id="cb48-614"><a href="#cb48-614" aria-hidden="true" tabindex="-1"></a>  <span class="fu">metric_set</span>(rmse, rsq, mae)(<span class="at">truth =</span> annual_spend, <span class="at">estimate =</span> .pred)</span>
-<span id="cb48-615"><a href="#cb48-615" aria-hidden="true" tabindex="-1"></a>enet_metrics</span>
-<span id="cb48-616"><a href="#cb48-616" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb48-617"><a href="#cb48-617" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-618"><a href="#cb48-618" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb48-611"><a href="#cb48-611" aria-hidden="true" tabindex="-1"></a><span class="co"># Coefficients</span></span>
+<span id="cb48-612"><a href="#cb48-612" aria-hidden="true" tabindex="-1"></a>enet_fit <span class="sc">|&gt;</span></span>
+<span id="cb48-613"><a href="#cb48-613" aria-hidden="true" tabindex="-1"></a>  <span class="fu">extract_fit_parsnip</span>() <span class="sc">|&gt;</span></span>
+<span id="cb48-614"><a href="#cb48-614" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>() <span class="sc">|&gt;</span></span>
+<span id="cb48-615"><a href="#cb48-615" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(term <span class="sc">!=</span> <span class="st">&quot;(Intercept)&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb48-616"><a href="#cb48-616" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(<span class="fu">abs</span>(estimate))) <span class="sc">|&gt;</span></span>
+<span id="cb48-617"><a href="#cb48-617" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">selected =</span> <span class="fu">if_else</span>(estimate <span class="sc">!=</span> <span class="dv">0</span>, <span class="st">&quot;✓ kept&quot;</span>, <span class="st">&quot;✗ zeroed&quot;</span>))</span>
+<span id="cb48-618"><a href="#cb48-618" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb48-619"><a href="#cb48-619" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-620"><a href="#cb48-620" aria-hidden="true" tabindex="-1"></a><span class="fu"># Polynomial Regression</span></span>
-<span id="cb48-621"><a href="#cb48-621" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-622"><a href="#cb48-622" aria-hidden="true" tabindex="-1"></a><span class="fu">## Capturing Nonlinear Relationships</span></span>
-<span id="cb48-623"><a href="#cb48-623" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-624"><a href="#cb48-624" aria-hidden="true" tabindex="-1"></a>Linear regression assumes the relationship between each predictor and the outcome is a straight line. Real marketing data rarely behaves that way — the effect of <span class="in">`freq_purchases`</span> on <span class="in">`annual_spend`</span> may accelerate at higher frequencies, or <span class="in">`recency_days`</span> may have diminishing negative returns.</span>
-<span id="cb48-625"><a href="#cb48-625" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-626"><a href="#cb48-626" aria-hidden="true" tabindex="-1"></a>**Polynomial regression** extends linear regression by adding powered versions of a predictor:</span>
-<span id="cb48-627"><a href="#cb48-627" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-628"><a href="#cb48-628" aria-hidden="true" tabindex="-1"></a>$$\hat{y} = \beta_0 + \beta_1 x + \beta_2 x^2 + \beta_3 x^3 + \ldots$$</span>
-<span id="cb48-629"><a href="#cb48-629" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-630"><a href="#cb48-630" aria-hidden="true" tabindex="-1"></a>In tidymodels, <span class="in">`step_poly()`</span> handles this transformation automatically inside the recipe.</span>
-<span id="cb48-631"><a href="#cb48-631" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-632"><a href="#cb48-632" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title=&quot;Why polynomial, not a new model?&quot;}</span>
-<span id="cb48-633"><a href="#cb48-633" aria-hidden="true" tabindex="-1"></a>Polynomial regression is still a *linear* model — linear in the coefficients $\beta$, even though the predictor enters nonlinearly. This means we can still use <span class="in">`linear_reg()`</span>, interpret coefficients, and apply regularization. The polynomial terms are just new features created by <span class="in">`step_poly()`</span>.</span>
-<span id="cb48-634"><a href="#cb48-634" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb48-635"><a href="#cb48-635" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-636"><a href="#cb48-636" aria-hidden="true" tabindex="-1"></a><span class="fu">## Visualizing Nonlinearity</span></span>
-<span id="cb48-637"><a href="#cb48-637" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-638"><a href="#cb48-638" aria-hidden="true" tabindex="-1"></a><span class="in">```{r poly-viz}</span></span>
-<span id="cb48-639"><a href="#cb48-639" aria-hidden="true" tabindex="-1"></a><span class="co"># Does the relationship look linear or curved?</span></span>
-<span id="cb48-640"><a href="#cb48-640" aria-hidden="true" tabindex="-1"></a>p5 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(clv_train, <span class="fu">aes</span>(<span class="at">x =</span> freq_purchases, <span class="at">y =</span> annual_spend)) <span class="sc">+</span></span>
-<span id="cb48-641"><a href="#cb48-641" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.2</span>, <span class="at">color =</span> <span class="st">&quot;#154734&quot;</span>) <span class="sc">+</span></span>
-<span id="cb48-642"><a href="#cb48-642" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(</span>
-<span id="cb48-643"><a href="#cb48-643" aria-hidden="true" tabindex="-1"></a>    <span class="at">method =</span> <span class="st">&quot;lm&quot;</span>,</span>
-<span id="cb48-644"><a href="#cb48-644" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">&quot;#B08D57&quot;</span>,</span>
-<span id="cb48-645"><a href="#cb48-645" aria-hidden="true" tabindex="-1"></a>    <span class="at">se =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb48-646"><a href="#cb48-646" aria-hidden="true" tabindex="-1"></a>    <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>,</span>
-<span id="cb48-647"><a href="#cb48-647" aria-hidden="true" tabindex="-1"></a>    <span class="at">linewidth =</span> <span class="fl">0.9</span></span>
-<span id="cb48-648"><a href="#cb48-648" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb48-649"><a href="#cb48-649" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(</span>
-<span id="cb48-650"><a href="#cb48-650" aria-hidden="true" tabindex="-1"></a>    <span class="at">method =</span> <span class="st">&quot;loess&quot;</span>,</span>
-<span id="cb48-651"><a href="#cb48-651" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">&quot;#4F8A8B&quot;</span>,</span>
-<span id="cb48-652"><a href="#cb48-652" aria-hidden="true" tabindex="-1"></a>    <span class="at">se =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb48-653"><a href="#cb48-653" aria-hidden="true" tabindex="-1"></a>    <span class="at">linewidth =</span> <span class="fl">0.9</span></span>
-<span id="cb48-654"><a href="#cb48-654" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb48-655"><a href="#cb48-655" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb48-656"><a href="#cb48-656" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Spend vs. Purchase Frequency&quot;</span>,</span>
-<span id="cb48-657"><a href="#cb48-657" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">&quot;Dashed = linear fit | Solid = LOESS (flexible)&quot;</span>,</span>
-<span id="cb48-658"><a href="#cb48-658" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Number of purchases&quot;</span>,</span>
-<span id="cb48-659"><a href="#cb48-659" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;Annual spend ($)&quot;</span></span>
-<span id="cb48-660"><a href="#cb48-660" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb48-661"><a href="#cb48-661" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">11</span>)</span>
-<span id="cb48-662"><a href="#cb48-662" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-663"><a href="#cb48-663" aria-hidden="true" tabindex="-1"></a>p6 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(clv_train, <span class="fu">aes</span>(<span class="at">x =</span> tenure_months, <span class="at">y =</span> annual_spend)) <span class="sc">+</span></span>
-<span id="cb48-664"><a href="#cb48-664" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.2</span>, <span class="at">color =</span> <span class="st">&quot;#154734&quot;</span>) <span class="sc">+</span></span>
-<span id="cb48-665"><a href="#cb48-665" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(</span>
-<span id="cb48-666"><a href="#cb48-666" aria-hidden="true" tabindex="-1"></a>    <span class="at">method =</span> <span class="st">&quot;lm&quot;</span>,</span>
-<span id="cb48-667"><a href="#cb48-667" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">&quot;#B08D57&quot;</span>,</span>
-<span id="cb48-668"><a href="#cb48-668" aria-hidden="true" tabindex="-1"></a>    <span class="at">se =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb48-669"><a href="#cb48-669" aria-hidden="true" tabindex="-1"></a>    <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>,</span>
-<span id="cb48-670"><a href="#cb48-670" aria-hidden="true" tabindex="-1"></a>    <span class="at">linewidth =</span> <span class="fl">0.9</span></span>
-<span id="cb48-671"><a href="#cb48-671" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb48-672"><a href="#cb48-672" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(</span>
-<span id="cb48-673"><a href="#cb48-673" aria-hidden="true" tabindex="-1"></a>    <span class="at">method =</span> <span class="st">&quot;loess&quot;</span>,</span>
-<span id="cb48-674"><a href="#cb48-674" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">&quot;#4F8A8B&quot;</span>,</span>
-<span id="cb48-675"><a href="#cb48-675" aria-hidden="true" tabindex="-1"></a>    <span class="at">se =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb48-676"><a href="#cb48-676" aria-hidden="true" tabindex="-1"></a>    <span class="at">linewidth =</span> <span class="fl">0.9</span></span>
-<span id="cb48-677"><a href="#cb48-677" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb48-678"><a href="#cb48-678" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb48-679"><a href="#cb48-679" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Spend vs. Tenure&quot;</span>,</span>
-<span id="cb48-680"><a href="#cb48-680" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">&quot;Does the relationship flatten out over time?&quot;</span>,</span>
-<span id="cb48-681"><a href="#cb48-681" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Tenure (months)&quot;</span>,</span>
-<span id="cb48-682"><a href="#cb48-682" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;Annual spend ($)&quot;</span></span>
-<span id="cb48-683"><a href="#cb48-683" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb48-684"><a href="#cb48-684" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">11</span>)</span>
-<span id="cb48-685"><a href="#cb48-685" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-686"><a href="#cb48-686" aria-hidden="true" tabindex="-1"></a>p5 <span class="sc">+</span> p6</span>
-<span id="cb48-687"><a href="#cb48-687" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb48-688"><a href="#cb48-688" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-689"><a href="#cb48-689" aria-hidden="true" tabindex="-1"></a><span class="fu">## Fitting Polynomial Regression</span></span>
-<span id="cb48-690"><a href="#cb48-690" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-691"><a href="#cb48-691" aria-hidden="true" tabindex="-1"></a><span class="in">```{r poly-fit}</span></span>
-<span id="cb48-692"><a href="#cb48-692" aria-hidden="true" tabindex="-1"></a>poly_rec <span class="ot">&lt;-</span> <span class="fu">recipe</span>(annual_spend <span class="sc">~</span> ., <span class="at">data =</span> clv_train) <span class="sc">|&gt;</span></span>
-<span id="cb48-693"><a href="#cb48-693" aria-hidden="true" tabindex="-1"></a>  <span class="fu">update_role</span>(customer_id, <span class="at">new_role =</span> <span class="st">&quot;ID&quot;</span>) <span class="sc">|&gt;</span></span>
-<span id="cb48-694"><a href="#cb48-694" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_impute_median</span>(<span class="fu">all_numeric_predictors</span>()) <span class="sc">|&gt;</span></span>
-<span id="cb48-695"><a href="#cb48-695" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_log</span>(income, avg_basket, <span class="at">base =</span> <span class="dv">10</span>, <span class="at">offset =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
-<span id="cb48-696"><a href="#cb48-696" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_poly</span>(freq_purchases, tenure_months, <span class="at">degree =</span> <span class="dv">2</span>) <span class="sc">|&gt;</span></span>
-<span id="cb48-697"><a href="#cb48-697" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_normalize</span>(<span class="fu">all_numeric_predictors</span>()) <span class="sc">|&gt;</span></span>
-<span id="cb48-698"><a href="#cb48-698" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_ordinalscore</span>(loyalty_tier) <span class="sc">|&gt;</span></span>
-<span id="cb48-699"><a href="#cb48-699" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_dummy</span>(<span class="fu">all_nominal_predictors</span>()) <span class="sc">|&gt;</span></span>
-<span id="cb48-700"><a href="#cb48-700" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_zv</span>(<span class="fu">all_predictors</span>())</span>
-<span id="cb48-701"><a href="#cb48-701" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-702"><a href="#cb48-702" aria-hidden="true" tabindex="-1"></a>poly_wf <span class="ot">&lt;-</span> <span class="fu">workflow</span>() <span class="sc">|&gt;</span></span>
-<span id="cb48-703"><a href="#cb48-703" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_recipe</span>(poly_rec) <span class="sc">|&gt;</span></span>
-<span id="cb48-704"><a href="#cb48-704" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_model</span>(lasso_spec) <span class="co"># use Lasso to handle the extra polynomial terms</span></span>
-<span id="cb48-705"><a href="#cb48-705" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-706"><a href="#cb48-706" aria-hidden="true" tabindex="-1"></a>poly_fit <span class="ot">&lt;-</span> <span class="fu">fit</span>(poly_wf, <span class="at">data =</span> clv_train)</span>
-<span id="cb48-707"><a href="#cb48-707" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-708"><a href="#cb48-708" aria-hidden="true" tabindex="-1"></a>poly_fit <span class="sc">|&gt;</span></span>
-<span id="cb48-709"><a href="#cb48-709" aria-hidden="true" tabindex="-1"></a>  <span class="fu">extract_fit_parsnip</span>() <span class="sc">|&gt;</span></span>
-<span id="cb48-710"><a href="#cb48-710" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>() <span class="sc">|&gt;</span></span>
-<span id="cb48-711"><a href="#cb48-711" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(term <span class="sc">!=</span> <span class="st">&quot;(Intercept)&quot;</span>, estimate <span class="sc">!=</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
-<span id="cb48-712"><a href="#cb48-712" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(<span class="fu">abs</span>(estimate)))</span>
-<span id="cb48-713"><a href="#cb48-713" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb48-620"><a href="#cb48-620" aria-hidden="true" tabindex="-1"></a><span class="in">```{r enet-metrics}</span></span>
+<span id="cb48-621"><a href="#cb48-621" aria-hidden="true" tabindex="-1"></a>enet_preds <span class="ot">&lt;-</span> <span class="fu">augment</span>(enet_fit, <span class="at">new_data =</span> clv_test)</span>
+<span id="cb48-622"><a href="#cb48-622" aria-hidden="true" tabindex="-1"></a>enet_metrics <span class="ot">&lt;-</span> enet_preds <span class="sc">|&gt;</span></span>
+<span id="cb48-623"><a href="#cb48-623" aria-hidden="true" tabindex="-1"></a>  <span class="fu">metric_set</span>(rmse, rsq, mae)(<span class="at">truth =</span> annual_spend, <span class="at">estimate =</span> .pred)</span>
+<span id="cb48-624"><a href="#cb48-624" aria-hidden="true" tabindex="-1"></a>enet_metrics</span>
+<span id="cb48-625"><a href="#cb48-625" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb48-626"><a href="#cb48-626" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-627"><a href="#cb48-627" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb48-628"><a href="#cb48-628" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-629"><a href="#cb48-629" aria-hidden="true" tabindex="-1"></a><span class="fu"># Polynomial Regression</span></span>
+<span id="cb48-630"><a href="#cb48-630" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-631"><a href="#cb48-631" aria-hidden="true" tabindex="-1"></a><span class="fu">## Capturing Nonlinear Relationships</span></span>
+<span id="cb48-632"><a href="#cb48-632" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-633"><a href="#cb48-633" aria-hidden="true" tabindex="-1"></a>Linear regression assumes the relationship between each predictor and the outcome is a straight line. Real marketing data rarely behaves that way — the effect of <span class="in">`freq_purchases`</span> on <span class="in">`annual_spend`</span> may accelerate at higher frequencies, or <span class="in">`recency_days`</span> may have diminishing negative returns.</span>
+<span id="cb48-634"><a href="#cb48-634" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-635"><a href="#cb48-635" aria-hidden="true" tabindex="-1"></a>**Polynomial regression** extends linear regression by adding powered versions of a predictor:</span>
+<span id="cb48-636"><a href="#cb48-636" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-637"><a href="#cb48-637" aria-hidden="true" tabindex="-1"></a>$$\hat{y} = \beta_0 + \beta_1 x + \beta_2 x^2 + \beta_3 x^3 + \ldots$$</span>
+<span id="cb48-638"><a href="#cb48-638" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-639"><a href="#cb48-639" aria-hidden="true" tabindex="-1"></a>In tidymodels, <span class="in">`step_poly()`</span> handles this transformation automatically inside the recipe.</span>
+<span id="cb48-640"><a href="#cb48-640" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-641"><a href="#cb48-641" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title=&quot;Why polynomial, not a new model?&quot;}</span>
+<span id="cb48-642"><a href="#cb48-642" aria-hidden="true" tabindex="-1"></a>Polynomial regression is still a *linear* model — linear in the coefficients $\beta$, even though the predictor enters nonlinearly. This means we can still use <span class="in">`linear_reg()`</span>, interpret coefficients, and apply regularization. The polynomial terms are just new features created by <span class="in">`step_poly()`</span>.</span>
+<span id="cb48-643"><a href="#cb48-643" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb48-644"><a href="#cb48-644" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-645"><a href="#cb48-645" aria-hidden="true" tabindex="-1"></a><span class="fu">## Visualizing Nonlinearity</span></span>
+<span id="cb48-646"><a href="#cb48-646" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-647"><a href="#cb48-647" aria-hidden="true" tabindex="-1"></a><span class="in">```{r poly-viz}</span></span>
+<span id="cb48-648"><a href="#cb48-648" aria-hidden="true" tabindex="-1"></a><span class="co"># Does the relationship look linear or curved?</span></span>
+<span id="cb48-649"><a href="#cb48-649" aria-hidden="true" tabindex="-1"></a>p5 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(clv_train, <span class="fu">aes</span>(<span class="at">x =</span> freq_purchases, <span class="at">y =</span> annual_spend)) <span class="sc">+</span></span>
+<span id="cb48-650"><a href="#cb48-650" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.2</span>, <span class="at">color =</span> <span class="st">&quot;#154734&quot;</span>) <span class="sc">+</span></span>
+<span id="cb48-651"><a href="#cb48-651" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(</span>
+<span id="cb48-652"><a href="#cb48-652" aria-hidden="true" tabindex="-1"></a>    <span class="at">method =</span> <span class="st">&quot;lm&quot;</span>,</span>
+<span id="cb48-653"><a href="#cb48-653" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">&quot;#B08D57&quot;</span>,</span>
+<span id="cb48-654"><a href="#cb48-654" aria-hidden="true" tabindex="-1"></a>    <span class="at">se =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb48-655"><a href="#cb48-655" aria-hidden="true" tabindex="-1"></a>    <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>,</span>
+<span id="cb48-656"><a href="#cb48-656" aria-hidden="true" tabindex="-1"></a>    <span class="at">linewidth =</span> <span class="fl">0.9</span></span>
+<span id="cb48-657"><a href="#cb48-657" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb48-658"><a href="#cb48-658" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(</span>
+<span id="cb48-659"><a href="#cb48-659" aria-hidden="true" tabindex="-1"></a>    <span class="at">method =</span> <span class="st">&quot;loess&quot;</span>,</span>
+<span id="cb48-660"><a href="#cb48-660" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">&quot;#4F8A8B&quot;</span>,</span>
+<span id="cb48-661"><a href="#cb48-661" aria-hidden="true" tabindex="-1"></a>    <span class="at">se =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb48-662"><a href="#cb48-662" aria-hidden="true" tabindex="-1"></a>    <span class="at">linewidth =</span> <span class="fl">0.9</span></span>
+<span id="cb48-663"><a href="#cb48-663" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb48-664"><a href="#cb48-664" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb48-665"><a href="#cb48-665" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Spend vs. Purchase Frequency&quot;</span>,</span>
+<span id="cb48-666"><a href="#cb48-666" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">&quot;Dashed = linear fit | Solid = LOESS (flexible)&quot;</span>,</span>
+<span id="cb48-667"><a href="#cb48-667" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Number of purchases&quot;</span>,</span>
+<span id="cb48-668"><a href="#cb48-668" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;Annual spend ($)&quot;</span></span>
+<span id="cb48-669"><a href="#cb48-669" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb48-670"><a href="#cb48-670" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">11</span>)</span>
+<span id="cb48-671"><a href="#cb48-671" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-672"><a href="#cb48-672" aria-hidden="true" tabindex="-1"></a>p6 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(clv_train, <span class="fu">aes</span>(<span class="at">x =</span> tenure_months, <span class="at">y =</span> annual_spend)) <span class="sc">+</span></span>
+<span id="cb48-673"><a href="#cb48-673" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.2</span>, <span class="at">color =</span> <span class="st">&quot;#154734&quot;</span>) <span class="sc">+</span></span>
+<span id="cb48-674"><a href="#cb48-674" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(</span>
+<span id="cb48-675"><a href="#cb48-675" aria-hidden="true" tabindex="-1"></a>    <span class="at">method =</span> <span class="st">&quot;lm&quot;</span>,</span>
+<span id="cb48-676"><a href="#cb48-676" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">&quot;#B08D57&quot;</span>,</span>
+<span id="cb48-677"><a href="#cb48-677" aria-hidden="true" tabindex="-1"></a>    <span class="at">se =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb48-678"><a href="#cb48-678" aria-hidden="true" tabindex="-1"></a>    <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span>,</span>
+<span id="cb48-679"><a href="#cb48-679" aria-hidden="true" tabindex="-1"></a>    <span class="at">linewidth =</span> <span class="fl">0.9</span></span>
+<span id="cb48-680"><a href="#cb48-680" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb48-681"><a href="#cb48-681" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(</span>
+<span id="cb48-682"><a href="#cb48-682" aria-hidden="true" tabindex="-1"></a>    <span class="at">method =</span> <span class="st">&quot;loess&quot;</span>,</span>
+<span id="cb48-683"><a href="#cb48-683" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">&quot;#4F8A8B&quot;</span>,</span>
+<span id="cb48-684"><a href="#cb48-684" aria-hidden="true" tabindex="-1"></a>    <span class="at">se =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb48-685"><a href="#cb48-685" aria-hidden="true" tabindex="-1"></a>    <span class="at">linewidth =</span> <span class="fl">0.9</span></span>
+<span id="cb48-686"><a href="#cb48-686" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb48-687"><a href="#cb48-687" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb48-688"><a href="#cb48-688" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Spend vs. Tenure&quot;</span>,</span>
+<span id="cb48-689"><a href="#cb48-689" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">&quot;Does the relationship flatten out over time?&quot;</span>,</span>
+<span id="cb48-690"><a href="#cb48-690" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Tenure (months)&quot;</span>,</span>
+<span id="cb48-691"><a href="#cb48-691" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;Annual spend ($)&quot;</span></span>
+<span id="cb48-692"><a href="#cb48-692" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb48-693"><a href="#cb48-693" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">11</span>)</span>
+<span id="cb48-694"><a href="#cb48-694" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-695"><a href="#cb48-695" aria-hidden="true" tabindex="-1"></a>p5 <span class="sc">+</span> p6</span>
+<span id="cb48-696"><a href="#cb48-696" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb48-697"><a href="#cb48-697" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-698"><a href="#cb48-698" aria-hidden="true" tabindex="-1"></a><span class="fu">## Fitting Polynomial Regression</span></span>
+<span id="cb48-699"><a href="#cb48-699" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-700"><a href="#cb48-700" aria-hidden="true" tabindex="-1"></a><span class="in">```{r poly-fit}</span></span>
+<span id="cb48-701"><a href="#cb48-701" aria-hidden="true" tabindex="-1"></a>poly_rec <span class="ot">&lt;-</span> <span class="fu">recipe</span>(annual_spend <span class="sc">~</span> ., <span class="at">data =</span> clv_train) <span class="sc">|&gt;</span></span>
+<span id="cb48-702"><a href="#cb48-702" aria-hidden="true" tabindex="-1"></a>  <span class="fu">update_role</span>(customer_id, <span class="at">new_role =</span> <span class="st">&quot;ID&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb48-703"><a href="#cb48-703" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_impute_median</span>(<span class="fu">all_numeric_predictors</span>()) <span class="sc">|&gt;</span></span>
+<span id="cb48-704"><a href="#cb48-704" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_log</span>(income, avg_basket, <span class="at">base =</span> <span class="dv">10</span>, <span class="at">offset =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb48-705"><a href="#cb48-705" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_poly</span>(freq_purchases, tenure_months, <span class="at">degree =</span> <span class="dv">2</span>) <span class="sc">|&gt;</span></span>
+<span id="cb48-706"><a href="#cb48-706" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_normalize</span>(<span class="fu">all_numeric_predictors</span>()) <span class="sc">|&gt;</span></span>
+<span id="cb48-707"><a href="#cb48-707" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_ordinalscore</span>(loyalty_tier) <span class="sc">|&gt;</span></span>
+<span id="cb48-708"><a href="#cb48-708" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_dummy</span>(<span class="fu">all_nominal_predictors</span>()) <span class="sc">|&gt;</span></span>
+<span id="cb48-709"><a href="#cb48-709" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_zv</span>(<span class="fu">all_predictors</span>())</span>
+<span id="cb48-710"><a href="#cb48-710" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-711"><a href="#cb48-711" aria-hidden="true" tabindex="-1"></a>poly_wf <span class="ot">&lt;-</span> <span class="fu">workflow</span>() <span class="sc">|&gt;</span></span>
+<span id="cb48-712"><a href="#cb48-712" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_recipe</span>(poly_rec) <span class="sc">|&gt;</span></span>
+<span id="cb48-713"><a href="#cb48-713" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_model</span>(lasso_spec) <span class="co"># use Lasso to handle the extra polynomial terms</span></span>
 <span id="cb48-714"><a href="#cb48-714" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-715"><a href="#cb48-715" aria-hidden="true" tabindex="-1"></a><span class="in">```{r poly-metrics}</span></span>
-<span id="cb48-716"><a href="#cb48-716" aria-hidden="true" tabindex="-1"></a>poly_preds <span class="ot">&lt;-</span> <span class="fu">augment</span>(poly_fit, <span class="at">new_data =</span> clv_test)</span>
-<span id="cb48-717"><a href="#cb48-717" aria-hidden="true" tabindex="-1"></a>poly_metrics <span class="ot">&lt;-</span> poly_preds <span class="sc">|&gt;</span></span>
-<span id="cb48-718"><a href="#cb48-718" aria-hidden="true" tabindex="-1"></a>  <span class="fu">metric_set</span>(rmse, rsq, mae)(<span class="at">truth =</span> annual_spend, <span class="at">estimate =</span> .pred)</span>
-<span id="cb48-719"><a href="#cb48-719" aria-hidden="true" tabindex="-1"></a>poly_metrics</span>
-<span id="cb48-720"><a href="#cb48-720" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb48-721"><a href="#cb48-721" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-722"><a href="#cb48-722" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title=&quot;Why combine step_poly() with Lasso?&quot;}</span>
-<span id="cb48-723"><a href="#cb48-723" aria-hidden="true" tabindex="-1"></a>Adding polynomial terms increases the number of predictors. With <span class="in">`degree = 2`</span> on two variables, we add 2 new columns (<span class="in">`freq_purchases^2`</span>, <span class="in">`tenure_months^2`</span>). With <span class="in">`degree = 3`</span> on many variables, the explosion of terms can lead to overfitting. Combining <span class="in">`step_poly()`</span> with Lasso regularization lets the model automatically zero out polynomial terms that don&#39;t contribute — giving us flexibility without the overfitting risk.</span>
-<span id="cb48-724"><a href="#cb48-724" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb48-725"><a href="#cb48-725" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-726"><a href="#cb48-726" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb48-727"><a href="#cb48-727" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-728"><a href="#cb48-728" aria-hidden="true" tabindex="-1"></a><span class="fu"># Tuning the Penalty</span></span>
-<span id="cb48-729"><a href="#cb48-729" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-730"><a href="#cb48-730" aria-hidden="true" tabindex="-1"></a><span class="fu">## Why Manual Penalty Selection Is Not Enough</span></span>
-<span id="cb48-731"><a href="#cb48-731" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-732"><a href="#cb48-732" aria-hidden="true" tabindex="-1"></a>So far we have set <span class="in">`penalty = 0.1`</span> for all regularized models — a reasonable starting value, but essentially a guess. The optimal penalty depends on the data, the number of predictors, and the signal-to-noise ratio. The solution is to **search over a range of penalty values** and use cross-validation to find the one that minimizes prediction error on held-out data.</span>
-<span id="cb48-733"><a href="#cb48-733" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-734"><a href="#cb48-734" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title=&quot;Connecting to Module 3&quot;}</span>
-<span id="cb48-735"><a href="#cb48-735" aria-hidden="true" tabindex="-1"></a>This is the same <span class="in">`fit_resamples()`</span> machinery you used in Module 3 — the difference is that now we run it across many penalty values simultaneously using <span class="in">`tune_grid()`</span>. The penalty becomes a <span class="in">`tune()`</span> placeholder rather than a fixed value, and tidymodels handles the rest.</span>
-<span id="cb48-736"><a href="#cb48-736" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb48-737"><a href="#cb48-737" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-738"><a href="#cb48-738" aria-hidden="true" tabindex="-1"></a><span class="fu">## Setting Up the Tuning Grid</span></span>
-<span id="cb48-739"><a href="#cb48-739" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-740"><a href="#cb48-740" aria-hidden="true" tabindex="-1"></a><span class="in">```{r tune-setup}</span></span>
-<span id="cb48-741"><a href="#cb48-741" aria-hidden="true" tabindex="-1"></a><span class="co"># Use tune() as a placeholder for the penalty</span></span>
-<span id="cb48-742"><a href="#cb48-742" aria-hidden="true" tabindex="-1"></a>lasso_tune_spec <span class="ot">&lt;-</span> <span class="fu">linear_reg</span>(<span class="at">penalty =</span> <span class="fu">tune</span>(), <span class="at">mixture =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
-<span id="cb48-743"><a href="#cb48-743" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_engine</span>(<span class="st">&quot;glmnet&quot;</span>)</span>
-<span id="cb48-744"><a href="#cb48-744" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-745"><a href="#cb48-745" aria-hidden="true" tabindex="-1"></a>lasso_tune_wf <span class="ot">&lt;-</span> <span class="fu">workflow</span>() <span class="sc">|&gt;</span></span>
-<span id="cb48-746"><a href="#cb48-746" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_recipe</span>(clv_rec) <span class="sc">|&gt;</span></span>
-<span id="cb48-747"><a href="#cb48-747" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_model</span>(lasso_tune_spec)</span>
+<span id="cb48-715"><a href="#cb48-715" aria-hidden="true" tabindex="-1"></a>poly_fit <span class="ot">&lt;-</span> <span class="fu">fit</span>(poly_wf, <span class="at">data =</span> clv_train)</span>
+<span id="cb48-716"><a href="#cb48-716" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-717"><a href="#cb48-717" aria-hidden="true" tabindex="-1"></a>poly_fit <span class="sc">|&gt;</span></span>
+<span id="cb48-718"><a href="#cb48-718" aria-hidden="true" tabindex="-1"></a>  <span class="fu">extract_fit_parsnip</span>() <span class="sc">|&gt;</span></span>
+<span id="cb48-719"><a href="#cb48-719" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>() <span class="sc">|&gt;</span></span>
+<span id="cb48-720"><a href="#cb48-720" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(term <span class="sc">!=</span> <span class="st">&quot;(Intercept)&quot;</span>, estimate <span class="sc">!=</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
+<span id="cb48-721"><a href="#cb48-721" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(<span class="fu">abs</span>(estimate)))</span>
+<span id="cb48-722"><a href="#cb48-722" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb48-723"><a href="#cb48-723" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-724"><a href="#cb48-724" aria-hidden="true" tabindex="-1"></a><span class="in">```{r poly-metrics}</span></span>
+<span id="cb48-725"><a href="#cb48-725" aria-hidden="true" tabindex="-1"></a>poly_preds <span class="ot">&lt;-</span> <span class="fu">augment</span>(poly_fit, <span class="at">new_data =</span> clv_test)</span>
+<span id="cb48-726"><a href="#cb48-726" aria-hidden="true" tabindex="-1"></a>poly_metrics <span class="ot">&lt;-</span> poly_preds <span class="sc">|&gt;</span></span>
+<span id="cb48-727"><a href="#cb48-727" aria-hidden="true" tabindex="-1"></a>  <span class="fu">metric_set</span>(rmse, rsq, mae)(<span class="at">truth =</span> annual_spend, <span class="at">estimate =</span> .pred)</span>
+<span id="cb48-728"><a href="#cb48-728" aria-hidden="true" tabindex="-1"></a>poly_metrics</span>
+<span id="cb48-729"><a href="#cb48-729" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb48-730"><a href="#cb48-730" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-731"><a href="#cb48-731" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title=&quot;Why combine step_poly() with Lasso?&quot;}</span>
+<span id="cb48-732"><a href="#cb48-732" aria-hidden="true" tabindex="-1"></a>Adding polynomial terms increases the number of predictors. With <span class="in">`degree = 2`</span> on two variables, we add 2 new columns (<span class="in">`freq_purchases^2`</span>, <span class="in">`tenure_months^2`</span>). With <span class="in">`degree = 3`</span> on many variables, the explosion of terms can lead to overfitting. Combining <span class="in">`step_poly()`</span> with Lasso regularization lets the model automatically zero out polynomial terms that don&#39;t contribute — giving us flexibility without the overfitting risk.</span>
+<span id="cb48-733"><a href="#cb48-733" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb48-734"><a href="#cb48-734" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-735"><a href="#cb48-735" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb48-736"><a href="#cb48-736" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-737"><a href="#cb48-737" aria-hidden="true" tabindex="-1"></a><span class="fu"># Tuning the Penalty</span></span>
+<span id="cb48-738"><a href="#cb48-738" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-739"><a href="#cb48-739" aria-hidden="true" tabindex="-1"></a><span class="fu">## Why Manual Penalty Selection Is Not Enough</span></span>
+<span id="cb48-740"><a href="#cb48-740" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-741"><a href="#cb48-741" aria-hidden="true" tabindex="-1"></a>So far we have set <span class="in">`penalty = 0.1`</span> for all regularized models — a reasonable starting value, but essentially a guess. The optimal penalty depends on the data, the number of predictors, and the signal-to-noise ratio. The solution is to **search over a range of penalty values** and use cross-validation to find the one that minimizes prediction error on held-out data.</span>
+<span id="cb48-742"><a href="#cb48-742" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-743"><a href="#cb48-743" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title=&quot;Connecting to Module 3&quot;}</span>
+<span id="cb48-744"><a href="#cb48-744" aria-hidden="true" tabindex="-1"></a>This is the same <span class="in">`fit_resamples()`</span> machinery you used in Module 3 — the difference is that now we run it across many penalty values simultaneously using <span class="in">`tune_grid()`</span>. The penalty becomes a <span class="in">`tune()`</span> placeholder rather than a fixed value, and tidymodels handles the rest.</span>
+<span id="cb48-745"><a href="#cb48-745" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb48-746"><a href="#cb48-746" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-747"><a href="#cb48-747" aria-hidden="true" tabindex="-1"></a><span class="fu">## Setting Up the Tuning Grid</span></span>
 <span id="cb48-748"><a href="#cb48-748" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-749"><a href="#cb48-749" aria-hidden="true" tabindex="-1"></a><span class="co"># Cross-validation folds</span></span>
-<span id="cb48-750"><a href="#cb48-750" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2025</span>)</span>
-<span id="cb48-751"><a href="#cb48-751" aria-hidden="true" tabindex="-1"></a>clv_folds <span class="ot">&lt;-</span> <span class="fu">vfold_cv</span>(clv_train, <span class="at">v =</span> <span class="dv">10</span>)</span>
-<span id="cb48-752"><a href="#cb48-752" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-753"><a href="#cb48-753" aria-hidden="true" tabindex="-1"></a><span class="co"># Penalty grid — 30 values on a log scale from 10^-4 to 10^1</span></span>
-<span id="cb48-754"><a href="#cb48-754" aria-hidden="true" tabindex="-1"></a>penalty_grid <span class="ot">&lt;-</span> <span class="fu">grid_regular</span>(</span>
-<span id="cb48-755"><a href="#cb48-755" aria-hidden="true" tabindex="-1"></a>  <span class="fu">penalty</span>(<span class="at">range =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">4</span>, <span class="dv">1</span>)),</span>
-<span id="cb48-756"><a href="#cb48-756" aria-hidden="true" tabindex="-1"></a>  <span class="at">levels =</span> <span class="dv">30</span></span>
-<span id="cb48-757"><a href="#cb48-757" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb48-758"><a href="#cb48-758" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-759"><a href="#cb48-759" aria-hidden="true" tabindex="-1"></a>penalty_grid</span>
-<span id="cb48-760"><a href="#cb48-760" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb48-749"><a href="#cb48-749" aria-hidden="true" tabindex="-1"></a><span class="in">```{r tune-setup}</span></span>
+<span id="cb48-750"><a href="#cb48-750" aria-hidden="true" tabindex="-1"></a><span class="co"># Use tune() as a placeholder for the penalty</span></span>
+<span id="cb48-751"><a href="#cb48-751" aria-hidden="true" tabindex="-1"></a>lasso_tune_spec <span class="ot">&lt;-</span> <span class="fu">linear_reg</span>(<span class="at">penalty =</span> <span class="fu">tune</span>(), <span class="at">mixture =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb48-752"><a href="#cb48-752" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set_engine</span>(<span class="st">&quot;glmnet&quot;</span>)</span>
+<span id="cb48-753"><a href="#cb48-753" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-754"><a href="#cb48-754" aria-hidden="true" tabindex="-1"></a>lasso_tune_wf <span class="ot">&lt;-</span> <span class="fu">workflow</span>() <span class="sc">|&gt;</span></span>
+<span id="cb48-755"><a href="#cb48-755" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_recipe</span>(clv_rec) <span class="sc">|&gt;</span></span>
+<span id="cb48-756"><a href="#cb48-756" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_model</span>(lasso_tune_spec)</span>
+<span id="cb48-757"><a href="#cb48-757" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-758"><a href="#cb48-758" aria-hidden="true" tabindex="-1"></a><span class="co"># Cross-validation folds</span></span>
+<span id="cb48-759"><a href="#cb48-759" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2025</span>)</span>
+<span id="cb48-760"><a href="#cb48-760" aria-hidden="true" tabindex="-1"></a>clv_folds <span class="ot">&lt;-</span> <span class="fu">vfold_cv</span>(clv_train, <span class="at">v =</span> <span class="dv">10</span>)</span>
 <span id="cb48-761"><a href="#cb48-761" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-762"><a href="#cb48-762" aria-hidden="true" tabindex="-1"></a><span class="fu">## Running the Tuning Search</span></span>
-<span id="cb48-763"><a href="#cb48-763" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-764"><a href="#cb48-764" aria-hidden="true" tabindex="-1"></a><span class="in">```{r tune-grid}</span></span>
-<span id="cb48-765"><a href="#cb48-765" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2025</span>)</span>
-<span id="cb48-766"><a href="#cb48-766" aria-hidden="true" tabindex="-1"></a>lasso_tune_results <span class="ot">&lt;-</span> <span class="fu">tune_grid</span>(</span>
-<span id="cb48-767"><a href="#cb48-767" aria-hidden="true" tabindex="-1"></a>  lasso_tune_wf,</span>
-<span id="cb48-768"><a href="#cb48-768" aria-hidden="true" tabindex="-1"></a>  <span class="at">resamples =</span> clv_folds,</span>
-<span id="cb48-769"><a href="#cb48-769" aria-hidden="true" tabindex="-1"></a>  <span class="at">grid =</span> penalty_grid,</span>
-<span id="cb48-770"><a href="#cb48-770" aria-hidden="true" tabindex="-1"></a>  <span class="at">metrics =</span> <span class="fu">metric_set</span>(rmse, rsq, mae)</span>
-<span id="cb48-771"><a href="#cb48-771" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb48-762"><a href="#cb48-762" aria-hidden="true" tabindex="-1"></a><span class="co"># Penalty grid — 30 values on a log scale from 10^-4 to 10^1</span></span>
+<span id="cb48-763"><a href="#cb48-763" aria-hidden="true" tabindex="-1"></a>penalty_grid <span class="ot">&lt;-</span> <span class="fu">grid_regular</span>(</span>
+<span id="cb48-764"><a href="#cb48-764" aria-hidden="true" tabindex="-1"></a>  <span class="fu">penalty</span>(<span class="at">range =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">4</span>, <span class="dv">1</span>)),</span>
+<span id="cb48-765"><a href="#cb48-765" aria-hidden="true" tabindex="-1"></a>  <span class="at">levels =</span> <span class="dv">30</span></span>
+<span id="cb48-766"><a href="#cb48-766" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb48-767"><a href="#cb48-767" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-768"><a href="#cb48-768" aria-hidden="true" tabindex="-1"></a>penalty_grid</span>
+<span id="cb48-769"><a href="#cb48-769" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb48-770"><a href="#cb48-770" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-771"><a href="#cb48-771" aria-hidden="true" tabindex="-1"></a><span class="fu">## Running the Tuning Search</span></span>
 <span id="cb48-772"><a href="#cb48-772" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-773"><a href="#cb48-773" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot tuning results</span></span>
-<span id="cb48-774"><a href="#cb48-774" aria-hidden="true" tabindex="-1"></a><span class="fu">autoplot</span>(lasso_tune_results) <span class="sc">+</span></span>
-<span id="cb48-775"><a href="#cb48-775" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb48-776"><a href="#cb48-776" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Lasso Tuning — RMSE and R² Across Penalty Values&quot;</span>,</span>
-<span id="cb48-777"><a href="#cb48-777" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">&quot;Each point = 10-fold CV mean; shaded band = ± 1 SE&quot;</span></span>
-<span id="cb48-778"><a href="#cb48-778" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb48-779"><a href="#cb48-779" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>)</span>
-<span id="cb48-780"><a href="#cb48-780" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb48-773"><a href="#cb48-773" aria-hidden="true" tabindex="-1"></a><span class="in">```{r tune-grid}</span></span>
+<span id="cb48-774"><a href="#cb48-774" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2025</span>)</span>
+<span id="cb48-775"><a href="#cb48-775" aria-hidden="true" tabindex="-1"></a>lasso_tune_results <span class="ot">&lt;-</span> <span class="fu">tune_grid</span>(</span>
+<span id="cb48-776"><a href="#cb48-776" aria-hidden="true" tabindex="-1"></a>  lasso_tune_wf,</span>
+<span id="cb48-777"><a href="#cb48-777" aria-hidden="true" tabindex="-1"></a>  <span class="at">resamples =</span> clv_folds,</span>
+<span id="cb48-778"><a href="#cb48-778" aria-hidden="true" tabindex="-1"></a>  <span class="at">grid =</span> penalty_grid,</span>
+<span id="cb48-779"><a href="#cb48-779" aria-hidden="true" tabindex="-1"></a>  <span class="at">metrics =</span> <span class="fu">metric_set</span>(rmse, rsq, mae)</span>
+<span id="cb48-780"><a href="#cb48-780" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb48-781"><a href="#cb48-781" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-782"><a href="#cb48-782" aria-hidden="true" tabindex="-1"></a><span class="fu">## Selecting the Best Penalty</span></span>
-<span id="cb48-783"><a href="#cb48-783" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-784"><a href="#cb48-784" aria-hidden="true" tabindex="-1"></a><span class="in">```{r select-best}</span></span>
-<span id="cb48-785"><a href="#cb48-785" aria-hidden="true" tabindex="-1"></a><span class="co"># Best penalty by lowest RMSE</span></span>
-<span id="cb48-786"><a href="#cb48-786" aria-hidden="true" tabindex="-1"></a>best_penalty <span class="ot">&lt;-</span> <span class="fu">select_best</span>(lasso_tune_results, <span class="at">metric =</span> <span class="st">&quot;rmse&quot;</span>)</span>
-<span id="cb48-787"><a href="#cb48-787" aria-hidden="true" tabindex="-1"></a>best_penalty</span>
-<span id="cb48-788"><a href="#cb48-788" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-789"><a href="#cb48-789" aria-hidden="true" tabindex="-1"></a><span class="co"># One-standard-error rule — simpler model within 1 SE of the best</span></span>
-<span id="cb48-790"><a href="#cb48-790" aria-hidden="true" tabindex="-1"></a>best_penalty_1se <span class="ot">&lt;-</span> <span class="fu">select_by_one_std_err</span>(</span>
-<span id="cb48-791"><a href="#cb48-791" aria-hidden="true" tabindex="-1"></a>  lasso_tune_results,</span>
-<span id="cb48-792"><a href="#cb48-792" aria-hidden="true" tabindex="-1"></a>  <span class="at">metric =</span> <span class="st">&quot;rmse&quot;</span>,</span>
-<span id="cb48-793"><a href="#cb48-793" aria-hidden="true" tabindex="-1"></a>  <span class="fu">desc</span>(penalty)</span>
-<span id="cb48-794"><a href="#cb48-794" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb48-795"><a href="#cb48-795" aria-hidden="true" tabindex="-1"></a>best_penalty_1se</span>
-<span id="cb48-796"><a href="#cb48-796" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb48-782"><a href="#cb48-782" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot tuning results</span></span>
+<span id="cb48-783"><a href="#cb48-783" aria-hidden="true" tabindex="-1"></a><span class="fu">autoplot</span>(lasso_tune_results) <span class="sc">+</span></span>
+<span id="cb48-784"><a href="#cb48-784" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb48-785"><a href="#cb48-785" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Lasso Tuning — RMSE and R² Across Penalty Values&quot;</span>,</span>
+<span id="cb48-786"><a href="#cb48-786" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">&quot;Each point = 10-fold CV mean; shaded band = ± 1 SE&quot;</span></span>
+<span id="cb48-787"><a href="#cb48-787" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb48-788"><a href="#cb48-788" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>)</span>
+<span id="cb48-789"><a href="#cb48-789" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb48-790"><a href="#cb48-790" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-791"><a href="#cb48-791" aria-hidden="true" tabindex="-1"></a><span class="fu">## Selecting the Best Penalty</span></span>
+<span id="cb48-792"><a href="#cb48-792" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-793"><a href="#cb48-793" aria-hidden="true" tabindex="-1"></a><span class="in">```{r select-best}</span></span>
+<span id="cb48-794"><a href="#cb48-794" aria-hidden="true" tabindex="-1"></a><span class="co"># Best penalty by lowest RMSE</span></span>
+<span id="cb48-795"><a href="#cb48-795" aria-hidden="true" tabindex="-1"></a>best_penalty <span class="ot">&lt;-</span> <span class="fu">select_best</span>(lasso_tune_results, <span class="at">metric =</span> <span class="st">&quot;rmse&quot;</span>)</span>
+<span id="cb48-796"><a href="#cb48-796" aria-hidden="true" tabindex="-1"></a>best_penalty</span>
 <span id="cb48-797"><a href="#cb48-797" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-798"><a href="#cb48-798" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title=&quot;The one-standard-error rule&quot;}</span>
-<span id="cb48-799"><a href="#cb48-799" aria-hidden="true" tabindex="-1"></a><span class="in">`select_best()`</span> picks the penalty that minimizes mean RMSE — but this penalty may be on the edge of the performance plateau, where a slightly larger (simpler) penalty gives nearly identical RMSE but a more parsimonious model.</span>
-<span id="cb48-800"><a href="#cb48-800" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-801"><a href="#cb48-801" aria-hidden="true" tabindex="-1"></a><span class="in">`select_by_one_std_err()`</span> picks the **largest penalty** whose mean RMSE is within one standard error of the minimum. This gives a simpler, more regularized model with no meaningful sacrifice in performance — often preferred in practice.</span>
-<span id="cb48-802"><a href="#cb48-802" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb48-803"><a href="#cb48-803" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-804"><a href="#cb48-804" aria-hidden="true" tabindex="-1"></a><span class="fu">## Finalizing and Fitting the Tuned Model</span></span>
-<span id="cb48-805"><a href="#cb48-805" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-806"><a href="#cb48-806" aria-hidden="true" tabindex="-1"></a><span class="in">```{r finalize}</span></span>
-<span id="cb48-807"><a href="#cb48-807" aria-hidden="true" tabindex="-1"></a><span class="co"># Plug the best penalty back into the workflow</span></span>
-<span id="cb48-808"><a href="#cb48-808" aria-hidden="true" tabindex="-1"></a>final_lasso_wf <span class="ot">&lt;-</span> <span class="fu">finalize_workflow</span>(lasso_tune_wf, best_penalty)</span>
+<span id="cb48-798"><a href="#cb48-798" aria-hidden="true" tabindex="-1"></a><span class="co"># One-standard-error rule — simpler model within 1 SE of the best</span></span>
+<span id="cb48-799"><a href="#cb48-799" aria-hidden="true" tabindex="-1"></a>best_penalty_1se <span class="ot">&lt;-</span> <span class="fu">select_by_one_std_err</span>(</span>
+<span id="cb48-800"><a href="#cb48-800" aria-hidden="true" tabindex="-1"></a>  lasso_tune_results,</span>
+<span id="cb48-801"><a href="#cb48-801" aria-hidden="true" tabindex="-1"></a>  <span class="at">metric =</span> <span class="st">&quot;rmse&quot;</span>,</span>
+<span id="cb48-802"><a href="#cb48-802" aria-hidden="true" tabindex="-1"></a>  <span class="fu">desc</span>(penalty)</span>
+<span id="cb48-803"><a href="#cb48-803" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb48-804"><a href="#cb48-804" aria-hidden="true" tabindex="-1"></a>best_penalty_1se</span>
+<span id="cb48-805"><a href="#cb48-805" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb48-806"><a href="#cb48-806" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-807"><a href="#cb48-807" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title=&quot;The one-standard-error rule&quot;}</span>
+<span id="cb48-808"><a href="#cb48-808" aria-hidden="true" tabindex="-1"></a><span class="in">`select_best()`</span> picks the penalty that minimizes mean RMSE — but this penalty may be on the edge of the performance plateau, where a slightly larger (simpler) penalty gives nearly identical RMSE but a more parsimonious model.</span>
 <span id="cb48-809"><a href="#cb48-809" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-810"><a href="#cb48-810" aria-hidden="true" tabindex="-1"></a><span class="co"># Fit on the full training set with the tuned penalty</span></span>
-<span id="cb48-811"><a href="#cb48-811" aria-hidden="true" tabindex="-1"></a>final_lasso_fit <span class="ot">&lt;-</span> <span class="fu">fit</span>(final_lasso_wf, <span class="at">data =</span> clv_train)</span>
+<span id="cb48-810"><a href="#cb48-810" aria-hidden="true" tabindex="-1"></a><span class="in">`select_by_one_std_err()`</span> picks the **largest penalty** whose mean RMSE is within one standard error of the minimum. This gives a simpler, more regularized model with no meaningful sacrifice in performance — often preferred in practice.</span>
+<span id="cb48-811"><a href="#cb48-811" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb48-812"><a href="#cb48-812" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-813"><a href="#cb48-813" aria-hidden="true" tabindex="-1"></a><span class="co"># Evaluate on the test set — this is the honest final estimate</span></span>
-<span id="cb48-814"><a href="#cb48-814" aria-hidden="true" tabindex="-1"></a>final_preds <span class="ot">&lt;-</span> <span class="fu">augment</span>(final_lasso_fit, <span class="at">new_data =</span> clv_test)</span>
-<span id="cb48-815"><a href="#cb48-815" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-816"><a href="#cb48-816" aria-hidden="true" tabindex="-1"></a>final_metrics <span class="ot">&lt;-</span> final_preds <span class="sc">|&gt;</span></span>
-<span id="cb48-817"><a href="#cb48-817" aria-hidden="true" tabindex="-1"></a>  <span class="fu">metric_set</span>(rmse, rsq, mae)(<span class="at">truth =</span> annual_spend, <span class="at">estimate =</span> .pred)</span>
+<span id="cb48-813"><a href="#cb48-813" aria-hidden="true" tabindex="-1"></a><span class="fu">## Finalizing and Fitting the Tuned Model</span></span>
+<span id="cb48-814"><a href="#cb48-814" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-815"><a href="#cb48-815" aria-hidden="true" tabindex="-1"></a><span class="in">```{r finalize}</span></span>
+<span id="cb48-816"><a href="#cb48-816" aria-hidden="true" tabindex="-1"></a><span class="co"># Plug the best penalty back into the workflow</span></span>
+<span id="cb48-817"><a href="#cb48-817" aria-hidden="true" tabindex="-1"></a>final_lasso_wf <span class="ot">&lt;-</span> <span class="fu">finalize_workflow</span>(lasso_tune_wf, best_penalty)</span>
 <span id="cb48-818"><a href="#cb48-818" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-819"><a href="#cb48-819" aria-hidden="true" tabindex="-1"></a>final_metrics</span>
-<span id="cb48-820"><a href="#cb48-820" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb48-819"><a href="#cb48-819" aria-hidden="true" tabindex="-1"></a><span class="co"># Fit on the full training set with the tuned penalty</span></span>
+<span id="cb48-820"><a href="#cb48-820" aria-hidden="true" tabindex="-1"></a>final_lasso_fit <span class="ot">&lt;-</span> <span class="fu">fit</span>(final_lasso_wf, <span class="at">data =</span> clv_train)</span>
 <span id="cb48-821"><a href="#cb48-821" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-822"><a href="#cb48-822" aria-hidden="true" tabindex="-1"></a><span class="in">```{r tuned-coefs}</span></span>
-<span id="cb48-823"><a href="#cb48-823" aria-hidden="true" tabindex="-1"></a><span class="co"># Which predictors did the tuned Lasso keep?</span></span>
-<span id="cb48-824"><a href="#cb48-824" aria-hidden="true" tabindex="-1"></a>final_lasso_fit <span class="sc">|&gt;</span></span>
-<span id="cb48-825"><a href="#cb48-825" aria-hidden="true" tabindex="-1"></a>  <span class="fu">extract_fit_parsnip</span>() <span class="sc">|&gt;</span></span>
-<span id="cb48-826"><a href="#cb48-826" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>() <span class="sc">|&gt;</span></span>
-<span id="cb48-827"><a href="#cb48-827" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(term <span class="sc">!=</span> <span class="st">&quot;(Intercept)&quot;</span>) <span class="sc">|&gt;</span></span>
-<span id="cb48-828"><a href="#cb48-828" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(<span class="fu">abs</span>(estimate))) <span class="sc">|&gt;</span></span>
-<span id="cb48-829"><a href="#cb48-829" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">selected =</span> <span class="fu">if_else</span>(estimate <span class="sc">!=</span> <span class="dv">0</span>, <span class="st">&quot;✓ kept&quot;</span>, <span class="st">&quot;✗ zeroed&quot;</span>))</span>
-<span id="cb48-830"><a href="#cb48-830" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb48-831"><a href="#cb48-831" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-832"><a href="#cb48-832" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb48-833"><a href="#cb48-833" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-834"><a href="#cb48-834" aria-hidden="true" tabindex="-1"></a><span class="fu"># Comparing All Models</span></span>
-<span id="cb48-835"><a href="#cb48-835" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-836"><a href="#cb48-836" aria-hidden="true" tabindex="-1"></a><span class="fu">## Cross-Validated Comparison</span></span>
-<span id="cb48-837"><a href="#cb48-837" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-838"><a href="#cb48-838" aria-hidden="true" tabindex="-1"></a>Now that we have a tuned Lasso, let us compare all five models on equal footing using 10-fold cross-validation.</span>
-<span id="cb48-839"><a href="#cb48-839" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-840"><a href="#cb48-840" aria-hidden="true" tabindex="-1"></a><span class="in">```{r cv-compare}</span></span>
-<span id="cb48-841"><a href="#cb48-841" aria-hidden="true" tabindex="-1"></a><span class="co"># Helper: fit a workflow and return CV metrics with a model label</span></span>
-<span id="cb48-842"><a href="#cb48-842" aria-hidden="true" tabindex="-1"></a>cv_metrics <span class="ot">&lt;-</span> <span class="cf">function</span>(wf, label) {</span>
-<span id="cb48-843"><a href="#cb48-843" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fit_resamples</span>(</span>
-<span id="cb48-844"><a href="#cb48-844" aria-hidden="true" tabindex="-1"></a>    wf,</span>
-<span id="cb48-845"><a href="#cb48-845" aria-hidden="true" tabindex="-1"></a>    <span class="at">resamples =</span> clv_folds,</span>
-<span id="cb48-846"><a href="#cb48-846" aria-hidden="true" tabindex="-1"></a>    <span class="at">metrics =</span> <span class="fu">metric_set</span>(rmse, rsq, mae)</span>
-<span id="cb48-847"><a href="#cb48-847" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb48-848"><a href="#cb48-848" aria-hidden="true" tabindex="-1"></a>    <span class="fu">collect_metrics</span>() <span class="sc">|&gt;</span></span>
-<span id="cb48-849"><a href="#cb48-849" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">model =</span> label)</span>
-<span id="cb48-850"><a href="#cb48-850" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb48-851"><a href="#cb48-851" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-852"><a href="#cb48-852" aria-hidden="true" tabindex="-1"></a>lm_cv <span class="ot">&lt;-</span> <span class="fu">cv_metrics</span>(lm_wf, <span class="st">&quot;OLS Linear&quot;</span>)</span>
-<span id="cb48-853"><a href="#cb48-853" aria-hidden="true" tabindex="-1"></a>ridge_cv <span class="ot">&lt;-</span> <span class="fu">cv_metrics</span>(ridge_wf, <span class="st">&quot;Ridge (λ=0.1)&quot;</span>)</span>
-<span id="cb48-854"><a href="#cb48-854" aria-hidden="true" tabindex="-1"></a>lasso_cv <span class="ot">&lt;-</span> <span class="fu">cv_metrics</span>(lasso_wf, <span class="st">&quot;Lasso (λ=0.1)&quot;</span>)</span>
-<span id="cb48-855"><a href="#cb48-855" aria-hidden="true" tabindex="-1"></a>enet_cv <span class="ot">&lt;-</span> <span class="fu">cv_metrics</span>(enet_wf, <span class="st">&quot;Elastic Net (λ=0.1)&quot;</span>)</span>
-<span id="cb48-856"><a href="#cb48-856" aria-hidden="true" tabindex="-1"></a>poly_cv <span class="ot">&lt;-</span> <span class="fu">cv_metrics</span>(poly_wf, <span class="st">&quot;Polynomial + Lasso&quot;</span>)</span>
-<span id="cb48-857"><a href="#cb48-857" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-858"><a href="#cb48-858" aria-hidden="true" tabindex="-1"></a>all_cv <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(lm_cv, ridge_cv, lasso_cv, enet_cv, poly_cv)</span>
-<span id="cb48-859"><a href="#cb48-859" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-860"><a href="#cb48-860" aria-hidden="true" tabindex="-1"></a><span class="co"># Summary table</span></span>
-<span id="cb48-861"><a href="#cb48-861" aria-hidden="true" tabindex="-1"></a>all_cv <span class="sc">|&gt;</span></span>
-<span id="cb48-862"><a href="#cb48-862" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(.metric <span class="sc">==</span> <span class="st">&quot;rmse&quot;</span>) <span class="sc">|&gt;</span></span>
-<span id="cb48-863"><a href="#cb48-863" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(model, mean, std_err) <span class="sc">|&gt;</span></span>
-<span id="cb48-864"><a href="#cb48-864" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(mean)</span>
-<span id="cb48-865"><a href="#cb48-865" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb48-822"><a href="#cb48-822" aria-hidden="true" tabindex="-1"></a><span class="co"># Evaluate on the test set — this is the honest final estimate</span></span>
+<span id="cb48-823"><a href="#cb48-823" aria-hidden="true" tabindex="-1"></a>final_preds <span class="ot">&lt;-</span> <span class="fu">augment</span>(final_lasso_fit, <span class="at">new_data =</span> clv_test)</span>
+<span id="cb48-824"><a href="#cb48-824" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-825"><a href="#cb48-825" aria-hidden="true" tabindex="-1"></a>final_metrics <span class="ot">&lt;-</span> final_preds <span class="sc">|&gt;</span></span>
+<span id="cb48-826"><a href="#cb48-826" aria-hidden="true" tabindex="-1"></a>  <span class="fu">metric_set</span>(rmse, rsq, mae)(<span class="at">truth =</span> annual_spend, <span class="at">estimate =</span> .pred)</span>
+<span id="cb48-827"><a href="#cb48-827" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-828"><a href="#cb48-828" aria-hidden="true" tabindex="-1"></a>final_metrics</span>
+<span id="cb48-829"><a href="#cb48-829" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb48-830"><a href="#cb48-830" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-831"><a href="#cb48-831" aria-hidden="true" tabindex="-1"></a><span class="in">```{r tuned-coefs}</span></span>
+<span id="cb48-832"><a href="#cb48-832" aria-hidden="true" tabindex="-1"></a><span class="co"># Which predictors did the tuned Lasso keep?</span></span>
+<span id="cb48-833"><a href="#cb48-833" aria-hidden="true" tabindex="-1"></a>final_lasso_fit <span class="sc">|&gt;</span></span>
+<span id="cb48-834"><a href="#cb48-834" aria-hidden="true" tabindex="-1"></a>  <span class="fu">extract_fit_parsnip</span>() <span class="sc">|&gt;</span></span>
+<span id="cb48-835"><a href="#cb48-835" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tidy</span>() <span class="sc">|&gt;</span></span>
+<span id="cb48-836"><a href="#cb48-836" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(term <span class="sc">!=</span> <span class="st">&quot;(Intercept)&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb48-837"><a href="#cb48-837" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(<span class="fu">abs</span>(estimate))) <span class="sc">|&gt;</span></span>
+<span id="cb48-838"><a href="#cb48-838" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">selected =</span> <span class="fu">if_else</span>(estimate <span class="sc">!=</span> <span class="dv">0</span>, <span class="st">&quot;✓ kept&quot;</span>, <span class="st">&quot;✗ zeroed&quot;</span>))</span>
+<span id="cb48-839"><a href="#cb48-839" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb48-840"><a href="#cb48-840" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-841"><a href="#cb48-841" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb48-842"><a href="#cb48-842" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-843"><a href="#cb48-843" aria-hidden="true" tabindex="-1"></a><span class="fu"># Comparing All Models</span></span>
+<span id="cb48-844"><a href="#cb48-844" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-845"><a href="#cb48-845" aria-hidden="true" tabindex="-1"></a><span class="fu">## Cross-Validated Comparison</span></span>
+<span id="cb48-846"><a href="#cb48-846" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-847"><a href="#cb48-847" aria-hidden="true" tabindex="-1"></a>Now that we have a tuned Lasso, let us compare all five models on equal footing using 10-fold cross-validation.</span>
+<span id="cb48-848"><a href="#cb48-848" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-849"><a href="#cb48-849" aria-hidden="true" tabindex="-1"></a><span class="in">```{r cv-compare}</span></span>
+<span id="cb48-850"><a href="#cb48-850" aria-hidden="true" tabindex="-1"></a><span class="co"># Helper: fit a workflow and return CV metrics with a model label</span></span>
+<span id="cb48-851"><a href="#cb48-851" aria-hidden="true" tabindex="-1"></a>cv_metrics <span class="ot">&lt;-</span> <span class="cf">function</span>(wf, label) {</span>
+<span id="cb48-852"><a href="#cb48-852" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fit_resamples</span>(</span>
+<span id="cb48-853"><a href="#cb48-853" aria-hidden="true" tabindex="-1"></a>    wf,</span>
+<span id="cb48-854"><a href="#cb48-854" aria-hidden="true" tabindex="-1"></a>    <span class="at">resamples =</span> clv_folds,</span>
+<span id="cb48-855"><a href="#cb48-855" aria-hidden="true" tabindex="-1"></a>    <span class="at">metrics =</span> <span class="fu">metric_set</span>(rmse, rsq, mae)</span>
+<span id="cb48-856"><a href="#cb48-856" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb48-857"><a href="#cb48-857" aria-hidden="true" tabindex="-1"></a>    <span class="fu">collect_metrics</span>() <span class="sc">|&gt;</span></span>
+<span id="cb48-858"><a href="#cb48-858" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">model =</span> label)</span>
+<span id="cb48-859"><a href="#cb48-859" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb48-860"><a href="#cb48-860" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-861"><a href="#cb48-861" aria-hidden="true" tabindex="-1"></a>lm_cv <span class="ot">&lt;-</span> <span class="fu">cv_metrics</span>(lm_wf, <span class="st">&quot;OLS Linear&quot;</span>)</span>
+<span id="cb48-862"><a href="#cb48-862" aria-hidden="true" tabindex="-1"></a>ridge_cv <span class="ot">&lt;-</span> <span class="fu">cv_metrics</span>(ridge_wf, <span class="st">&quot;Ridge (λ=0.1)&quot;</span>)</span>
+<span id="cb48-863"><a href="#cb48-863" aria-hidden="true" tabindex="-1"></a>lasso_cv <span class="ot">&lt;-</span> <span class="fu">cv_metrics</span>(lasso_wf, <span class="st">&quot;Lasso (λ=0.1)&quot;</span>)</span>
+<span id="cb48-864"><a href="#cb48-864" aria-hidden="true" tabindex="-1"></a>enet_cv <span class="ot">&lt;-</span> <span class="fu">cv_metrics</span>(enet_wf, <span class="st">&quot;Elastic Net (λ=0.1)&quot;</span>)</span>
+<span id="cb48-865"><a href="#cb48-865" aria-hidden="true" tabindex="-1"></a>poly_cv <span class="ot">&lt;-</span> <span class="fu">cv_metrics</span>(poly_wf, <span class="st">&quot;Polynomial + Lasso&quot;</span>)</span>
 <span id="cb48-866"><a href="#cb48-866" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-867"><a href="#cb48-867" aria-hidden="true" tabindex="-1"></a><span class="in">```{r cv-plot}</span></span>
-<span id="cb48-868"><a href="#cb48-868" aria-hidden="true" tabindex="-1"></a>all_cv <span class="sc">|&gt;</span></span>
-<span id="cb48-869"><a href="#cb48-869" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(.metric <span class="sc">==</span> <span class="st">&quot;rmse&quot;</span>) <span class="sc">|&gt;</span></span>
-<span id="cb48-870"><a href="#cb48-870" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">reorder</span>(model, mean), <span class="at">y =</span> mean)) <span class="sc">+</span></span>
-<span id="cb48-871"><a href="#cb48-871" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">&quot;#154734&quot;</span>, <span class="at">alpha =</span> <span class="fl">0.85</span>) <span class="sc">+</span></span>
-<span id="cb48-872"><a href="#cb48-872" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_errorbar</span>(</span>
-<span id="cb48-873"><a href="#cb48-873" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">ymin =</span> mean <span class="sc">-</span> std_err, <span class="at">ymax =</span> mean <span class="sc">+</span> std_err),</span>
-<span id="cb48-874"><a href="#cb48-874" aria-hidden="true" tabindex="-1"></a>    <span class="at">width =</span> <span class="fl">0.3</span>,</span>
-<span id="cb48-875"><a href="#cb48-875" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">&quot;#B08D57&quot;</span>,</span>
-<span id="cb48-876"><a href="#cb48-876" aria-hidden="true" tabindex="-1"></a>    <span class="at">linewidth =</span> <span class="fl">0.8</span></span>
-<span id="cb48-877"><a href="#cb48-877" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb48-878"><a href="#cb48-878" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
-<span id="cb48-879"><a href="#cb48-879" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb48-880"><a href="#cb48-880" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;10-Fold CV RMSE — All Regression Models&quot;</span>,</span>
-<span id="cb48-881"><a href="#cb48-881" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">&quot;Error bars show ± 1 standard error | Lower RMSE = better&quot;</span>,</span>
-<span id="cb48-882"><a href="#cb48-882" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="cn">NULL</span>,</span>
-<span id="cb48-883"><a href="#cb48-883" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;Mean RMSE ($)&quot;</span></span>
-<span id="cb48-884"><a href="#cb48-884" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb48-885"><a href="#cb48-885" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>)</span>
-<span id="cb48-886"><a href="#cb48-886" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb48-887"><a href="#cb48-887" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-888"><a href="#cb48-888" aria-hidden="true" tabindex="-1"></a><span class="fu">## Test Set Performance Summary</span></span>
-<span id="cb48-889"><a href="#cb48-889" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-890"><a href="#cb48-890" aria-hidden="true" tabindex="-1"></a><span class="in">```{r test-compare}</span></span>
-<span id="cb48-891"><a href="#cb48-891" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
-<span id="cb48-892"><a href="#cb48-892" aria-hidden="true" tabindex="-1"></a>  lm_metrics <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">&quot;OLS Linear&quot;</span>),</span>
-<span id="cb48-893"><a href="#cb48-893" aria-hidden="true" tabindex="-1"></a>  ridge_metrics <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">&quot;Ridge (λ=0.1)&quot;</span>),</span>
-<span id="cb48-894"><a href="#cb48-894" aria-hidden="true" tabindex="-1"></a>  lasso_metrics <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">&quot;Lasso (λ=0.1)&quot;</span>),</span>
-<span id="cb48-895"><a href="#cb48-895" aria-hidden="true" tabindex="-1"></a>  enet_metrics <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">&quot;Elastic Net&quot;</span>),</span>
-<span id="cb48-896"><a href="#cb48-896" aria-hidden="true" tabindex="-1"></a>  poly_metrics <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">&quot;Polynomial + Lasso&quot;</span>),</span>
-<span id="cb48-897"><a href="#cb48-897" aria-hidden="true" tabindex="-1"></a>  final_metrics <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">&quot;Lasso (tuned)&quot;</span>)</span>
-<span id="cb48-898"><a href="#cb48-898" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb48-899"><a href="#cb48-899" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(.metric <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;rmse&quot;</span>, <span class="st">&quot;rsq&quot;</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb48-900"><a href="#cb48-900" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(model, .metric, .estimate) <span class="sc">|&gt;</span></span>
-<span id="cb48-901"><a href="#cb48-901" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> .metric, <span class="at">values_from =</span> .estimate) <span class="sc">|&gt;</span></span>
-<span id="cb48-902"><a href="#cb48-902" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(rmse)</span>
-<span id="cb48-903"><a href="#cb48-903" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb48-904"><a href="#cb48-904" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-905"><a href="#cb48-905" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title=&quot;Interpreting the comparison&quot;}</span>
-<span id="cb48-906"><a href="#cb48-906" aria-hidden="true" tabindex="-1"></a>A few things to watch for:</span>
-<span id="cb48-907"><a href="#cb48-907" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-908"><a href="#cb48-908" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**OLS vs. regularized models**: Does adding a penalty improve test RMSE? If so, OLS was overfitting.</span>
-<span id="cb48-909"><a href="#cb48-909" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Ridge vs. Lasso**: Is Lasso&#39;s variable selection helpful here, or does Ridge&#39;s full-shrinkage approach perform similarly?</span>
-<span id="cb48-910"><a href="#cb48-910" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Manual (λ=0.1) vs. tuned Lasso**: The tuned model should outperform — or at minimum match — the manually set penalty, confirming that tuning was worthwhile.</span>
-<span id="cb48-911"><a href="#cb48-911" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Polynomial**: Does capturing nonlinearity help, or does the added complexity not pay off?</span>
-<span id="cb48-912"><a href="#cb48-912" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb48-867"><a href="#cb48-867" aria-hidden="true" tabindex="-1"></a>all_cv <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(lm_cv, ridge_cv, lasso_cv, enet_cv, poly_cv)</span>
+<span id="cb48-868"><a href="#cb48-868" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-869"><a href="#cb48-869" aria-hidden="true" tabindex="-1"></a><span class="co"># Summary table</span></span>
+<span id="cb48-870"><a href="#cb48-870" aria-hidden="true" tabindex="-1"></a>all_cv <span class="sc">|&gt;</span></span>
+<span id="cb48-871"><a href="#cb48-871" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(.metric <span class="sc">==</span> <span class="st">&quot;rmse&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb48-872"><a href="#cb48-872" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(model, mean, std_err) <span class="sc">|&gt;</span></span>
+<span id="cb48-873"><a href="#cb48-873" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(mean)</span>
+<span id="cb48-874"><a href="#cb48-874" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb48-875"><a href="#cb48-875" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-876"><a href="#cb48-876" aria-hidden="true" tabindex="-1"></a><span class="in">```{r cv-plot}</span></span>
+<span id="cb48-877"><a href="#cb48-877" aria-hidden="true" tabindex="-1"></a>all_cv <span class="sc">|&gt;</span></span>
+<span id="cb48-878"><a href="#cb48-878" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(.metric <span class="sc">==</span> <span class="st">&quot;rmse&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb48-879"><a href="#cb48-879" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">reorder</span>(model, mean), <span class="at">y =</span> mean)) <span class="sc">+</span></span>
+<span id="cb48-880"><a href="#cb48-880" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">&quot;#154734&quot;</span>, <span class="at">alpha =</span> <span class="fl">0.85</span>) <span class="sc">+</span></span>
+<span id="cb48-881"><a href="#cb48-881" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_errorbar</span>(</span>
+<span id="cb48-882"><a href="#cb48-882" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">ymin =</span> mean <span class="sc">-</span> std_err, <span class="at">ymax =</span> mean <span class="sc">+</span> std_err),</span>
+<span id="cb48-883"><a href="#cb48-883" aria-hidden="true" tabindex="-1"></a>    <span class="at">width =</span> <span class="fl">0.3</span>,</span>
+<span id="cb48-884"><a href="#cb48-884" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">&quot;#B08D57&quot;</span>,</span>
+<span id="cb48-885"><a href="#cb48-885" aria-hidden="true" tabindex="-1"></a>    <span class="at">linewidth =</span> <span class="fl">0.8</span></span>
+<span id="cb48-886"><a href="#cb48-886" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb48-887"><a href="#cb48-887" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
+<span id="cb48-888"><a href="#cb48-888" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb48-889"><a href="#cb48-889" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;10-Fold CV RMSE — All Regression Models&quot;</span>,</span>
+<span id="cb48-890"><a href="#cb48-890" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">&quot;Error bars show ± 1 standard error | Lower RMSE = better&quot;</span>,</span>
+<span id="cb48-891"><a href="#cb48-891" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="cn">NULL</span>,</span>
+<span id="cb48-892"><a href="#cb48-892" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;Mean RMSE ($)&quot;</span></span>
+<span id="cb48-893"><a href="#cb48-893" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb48-894"><a href="#cb48-894" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>)</span>
+<span id="cb48-895"><a href="#cb48-895" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb48-896"><a href="#cb48-896" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-897"><a href="#cb48-897" aria-hidden="true" tabindex="-1"></a><span class="fu">## Test Set Performance Summary</span></span>
+<span id="cb48-898"><a href="#cb48-898" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-899"><a href="#cb48-899" aria-hidden="true" tabindex="-1"></a><span class="in">```{r test-compare}</span></span>
+<span id="cb48-900"><a href="#cb48-900" aria-hidden="true" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
+<span id="cb48-901"><a href="#cb48-901" aria-hidden="true" tabindex="-1"></a>  lm_metrics <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">&quot;OLS Linear&quot;</span>),</span>
+<span id="cb48-902"><a href="#cb48-902" aria-hidden="true" tabindex="-1"></a>  ridge_metrics <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">&quot;Ridge (λ=0.1)&quot;</span>),</span>
+<span id="cb48-903"><a href="#cb48-903" aria-hidden="true" tabindex="-1"></a>  lasso_metrics <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">&quot;Lasso (λ=0.1)&quot;</span>),</span>
+<span id="cb48-904"><a href="#cb48-904" aria-hidden="true" tabindex="-1"></a>  enet_metrics <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">&quot;Elastic Net&quot;</span>),</span>
+<span id="cb48-905"><a href="#cb48-905" aria-hidden="true" tabindex="-1"></a>  poly_metrics <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">&quot;Polynomial + Lasso&quot;</span>),</span>
+<span id="cb48-906"><a href="#cb48-906" aria-hidden="true" tabindex="-1"></a>  final_metrics <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">model =</span> <span class="st">&quot;Lasso (tuned)&quot;</span>)</span>
+<span id="cb48-907"><a href="#cb48-907" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb48-908"><a href="#cb48-908" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(.metric <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;rmse&quot;</span>, <span class="st">&quot;rsq&quot;</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb48-909"><a href="#cb48-909" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(model, .metric, .estimate) <span class="sc">|&gt;</span></span>
+<span id="cb48-910"><a href="#cb48-910" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> .metric, <span class="at">values_from =</span> .estimate) <span class="sc">|&gt;</span></span>
+<span id="cb48-911"><a href="#cb48-911" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(rmse)</span>
+<span id="cb48-912"><a href="#cb48-912" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb48-913"><a href="#cb48-913" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-914"><a href="#cb48-914" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb48-915"><a href="#cb48-915" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-916"><a href="#cb48-916" aria-hidden="true" tabindex="-1"></a><span class="fu"># Variable Importance</span></span>
-<span id="cb48-917"><a href="#cb48-917" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-918"><a href="#cb48-918" aria-hidden="true" tabindex="-1"></a><span class="fu">## Which Predictors Drive Annual Spend?</span></span>
-<span id="cb48-919"><a href="#cb48-919" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-920"><a href="#cb48-920" aria-hidden="true" tabindex="-1"></a>After fitting the best model, it is natural to ask: which predictors matter most? The <span class="in">`vip`</span> package computes **variable importance** from the magnitude of standardized coefficients in regularized models.</span>
-<span id="cb48-921"><a href="#cb48-921" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-922"><a href="#cb48-922" aria-hidden="true" tabindex="-1"></a><span class="in">```{r vip}</span></span>
-<span id="cb48-923"><a href="#cb48-923" aria-hidden="true" tabindex="-1"></a>final_lasso_fit <span class="sc">|&gt;</span></span>
-<span id="cb48-924"><a href="#cb48-924" aria-hidden="true" tabindex="-1"></a>  <span class="fu">extract_fit_parsnip</span>() <span class="sc">|&gt;</span></span>
-<span id="cb48-925"><a href="#cb48-925" aria-hidden="true" tabindex="-1"></a>  <span class="fu">vip</span>(</span>
-<span id="cb48-926"><a href="#cb48-926" aria-hidden="true" tabindex="-1"></a>    <span class="at">num_features =</span> <span class="dv">12</span>,</span>
-<span id="cb48-927"><a href="#cb48-927" aria-hidden="true" tabindex="-1"></a>    <span class="at">aesthetics =</span> <span class="fu">list</span>(<span class="at">fill =</span> <span class="st">&quot;#154734&quot;</span>, <span class="at">color =</span> <span class="st">&quot;white&quot;</span>, <span class="at">alpha =</span> <span class="fl">0.85</span>)</span>
-<span id="cb48-928"><a href="#cb48-928" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb48-929"><a href="#cb48-929" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb48-930"><a href="#cb48-930" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Variable Importance — Tuned Lasso&quot;</span>,</span>
-<span id="cb48-931"><a href="#cb48-931" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">&quot;Importance based on absolute standardized coefficient magnitude&quot;</span>,</span>
-<span id="cb48-932"><a href="#cb48-932" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Importance&quot;</span></span>
-<span id="cb48-933"><a href="#cb48-933" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb48-934"><a href="#cb48-934" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>)</span>
-<span id="cb48-935"><a href="#cb48-935" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb48-936"><a href="#cb48-936" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-937"><a href="#cb48-937" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title=&quot;Connecting to Module 3&quot;}</span>
-<span id="cb48-938"><a href="#cb48-938" aria-hidden="true" tabindex="-1"></a>Variable importance from a Lasso coefficient plot is a simple form of **model explainability** — you can see exactly which customer characteristics drive spend predictions. In Module 10 we will explore more sophisticated explainability tools (SHAP values, partial dependence plots) from TMWR Chapter 18, which work for any model type including the non-linear ones in Module 6.</span>
-<span id="cb48-939"><a href="#cb48-939" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb48-940"><a href="#cb48-940" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-941"><a href="#cb48-941" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb48-942"><a href="#cb48-942" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-943"><a href="#cb48-943" aria-hidden="true" tabindex="-1"></a><span class="fu"># Summary</span></span>
-<span id="cb48-944"><a href="#cb48-944" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-945"><a href="#cb48-945" aria-hidden="true" tabindex="-1"></a><span class="fu">## Regularization Methods at a Glance</span></span>
-<span id="cb48-946"><a href="#cb48-946" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-947"><a href="#cb48-947" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Method <span class="pp">|</span> Penalty <span class="pp">|</span> Zeroes Coefficients? <span class="pp">|</span> Best When <span class="pp">|</span></span>
-<span id="cb48-948"><a href="#cb48-948" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|---|</span></span>
-<span id="cb48-949"><a href="#cb48-949" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **OLS** <span class="pp">|</span> None <span class="pp">|</span> No <span class="pp">|</span> Predictors &gt;&gt; n is not a problem; interpretability priority <span class="pp">|</span></span>
-<span id="cb48-950"><a href="#cb48-950" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Ridge** <span class="pp">|</span> L2: $\lambda \sum \beta_j^2$ <span class="pp">|</span> No <span class="pp">|</span> Multicollinearity; keep all predictors <span class="pp">|</span></span>
-<span id="cb48-951"><a href="#cb48-951" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Lasso** <span class="pp">|</span> L1: $\lambda \sum <span class="pp">|</span>\beta_j<span class="pp">|</span>$ <span class="pp">|</span> Yes <span class="pp">|</span> Many predictors; want automatic selection <span class="pp">|</span></span>
-<span id="cb48-952"><a href="#cb48-952" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Elastic Net** <span class="pp">|</span> L1 + L2 blend <span class="pp">|</span> Yes (partial) <span class="pp">|</span> Correlated predictors; want selection + stability <span class="pp">|</span></span>
-<span id="cb48-953"><a href="#cb48-953" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Polynomial** <span class="pp">|</span> Any of the above <span class="pp">|</span> Depends on model <span class="pp">|</span> Nonlinear relationships visible in scatter plots <span class="pp">|</span></span>
-<span id="cb48-954"><a href="#cb48-954" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-955"><a href="#cb48-955" aria-hidden="true" tabindex="-1"></a><span class="fu">## Tuning Workflow</span></span>
-<span id="cb48-956"><a href="#cb48-956" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-957"><a href="#cb48-957" aria-hidden="true" tabindex="-1"></a><span class="in">```r</span></span>
-<span id="cb48-958"><a href="#cb48-958" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Replace fixed penalty with tune()</span></span>
-<span id="cb48-959"><a href="#cb48-959" aria-hidden="true" tabindex="-1"></a>spec <span class="ot">&lt;-</span> <span class="fu">linear_reg</span>(<span class="at">penalty =</span> <span class="fu">tune</span>(), <span class="at">mixture =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span> <span class="fu">set_engine</span>(<span class="st">&quot;glmnet&quot;</span>)</span>
-<span id="cb48-960"><a href="#cb48-960" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-961"><a href="#cb48-961" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Build a grid of candidate penalties</span></span>
-<span id="cb48-962"><a href="#cb48-962" aria-hidden="true" tabindex="-1"></a>grid <span class="ot">&lt;-</span> <span class="fu">grid_regular</span>(<span class="fu">penalty</span>(<span class="at">range =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">4</span>, <span class="dv">1</span>)), <span class="at">levels =</span> <span class="dv">30</span>)</span>
+<span id="cb48-914"><a href="#cb48-914" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title=&quot;Interpreting the comparison&quot;}</span>
+<span id="cb48-915"><a href="#cb48-915" aria-hidden="true" tabindex="-1"></a>A few things to watch for:</span>
+<span id="cb48-916"><a href="#cb48-916" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-917"><a href="#cb48-917" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**OLS vs. regularized models**: Does adding a penalty improve test RMSE? If so, OLS was overfitting.</span>
+<span id="cb48-918"><a href="#cb48-918" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Ridge vs. Lasso**: Is Lasso&#39;s variable selection helpful here, or does Ridge&#39;s full-shrinkage approach perform similarly?</span>
+<span id="cb48-919"><a href="#cb48-919" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Manual (λ=0.1) vs. tuned Lasso**: The tuned model should outperform — or at minimum match — the manually set penalty, confirming that tuning was worthwhile.</span>
+<span id="cb48-920"><a href="#cb48-920" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Polynomial**: Does capturing nonlinearity help, or does the added complexity not pay off?</span>
+<span id="cb48-921"><a href="#cb48-921" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb48-922"><a href="#cb48-922" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-923"><a href="#cb48-923" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb48-924"><a href="#cb48-924" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-925"><a href="#cb48-925" aria-hidden="true" tabindex="-1"></a><span class="fu"># Variable Importance</span></span>
+<span id="cb48-926"><a href="#cb48-926" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-927"><a href="#cb48-927" aria-hidden="true" tabindex="-1"></a><span class="fu">## Which Predictors Drive Annual Spend?</span></span>
+<span id="cb48-928"><a href="#cb48-928" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-929"><a href="#cb48-929" aria-hidden="true" tabindex="-1"></a>After fitting the best model, it is natural to ask: which predictors matter most? The <span class="in">`vip`</span> package computes **variable importance** from the magnitude of standardized coefficients in regularized models.</span>
+<span id="cb48-930"><a href="#cb48-930" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-931"><a href="#cb48-931" aria-hidden="true" tabindex="-1"></a><span class="in">```{r vip}</span></span>
+<span id="cb48-932"><a href="#cb48-932" aria-hidden="true" tabindex="-1"></a>final_lasso_fit <span class="sc">|&gt;</span></span>
+<span id="cb48-933"><a href="#cb48-933" aria-hidden="true" tabindex="-1"></a>  <span class="fu">extract_fit_parsnip</span>() <span class="sc">|&gt;</span></span>
+<span id="cb48-934"><a href="#cb48-934" aria-hidden="true" tabindex="-1"></a>  <span class="fu">vip</span>(</span>
+<span id="cb48-935"><a href="#cb48-935" aria-hidden="true" tabindex="-1"></a>    <span class="at">num_features =</span> <span class="dv">12</span>,</span>
+<span id="cb48-936"><a href="#cb48-936" aria-hidden="true" tabindex="-1"></a>    <span class="at">aesthetics =</span> <span class="fu">list</span>(<span class="at">fill =</span> <span class="st">&quot;#154734&quot;</span>, <span class="at">color =</span> <span class="st">&quot;white&quot;</span>, <span class="at">alpha =</span> <span class="fl">0.85</span>)</span>
+<span id="cb48-937"><a href="#cb48-937" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb48-938"><a href="#cb48-938" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb48-939"><a href="#cb48-939" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Variable Importance — Tuned Lasso&quot;</span>,</span>
+<span id="cb48-940"><a href="#cb48-940" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">&quot;Importance based on absolute standardized coefficient magnitude&quot;</span>,</span>
+<span id="cb48-941"><a href="#cb48-941" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Importance&quot;</span></span>
+<span id="cb48-942"><a href="#cb48-942" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb48-943"><a href="#cb48-943" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">12</span>)</span>
+<span id="cb48-944"><a href="#cb48-944" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb48-945"><a href="#cb48-945" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-946"><a href="#cb48-946" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title=&quot;Connecting to Module 3&quot;}</span>
+<span id="cb48-947"><a href="#cb48-947" aria-hidden="true" tabindex="-1"></a>Variable importance from a Lasso coefficient plot is a simple form of **model explainability** — you can see exactly which customer characteristics drive spend predictions. In Module 10 we will explore more sophisticated explainability tools (SHAP values, partial dependence plots) from TMWR Chapter 18, which work for any model type including the non-linear ones in Module 6.</span>
+<span id="cb48-948"><a href="#cb48-948" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb48-949"><a href="#cb48-949" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-950"><a href="#cb48-950" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb48-951"><a href="#cb48-951" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-952"><a href="#cb48-952" aria-hidden="true" tabindex="-1"></a><span class="fu"># Summary</span></span>
+<span id="cb48-953"><a href="#cb48-953" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-954"><a href="#cb48-954" aria-hidden="true" tabindex="-1"></a><span class="fu">## Regularization Methods at a Glance</span></span>
+<span id="cb48-955"><a href="#cb48-955" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-956"><a href="#cb48-956" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Method <span class="pp">|</span> Penalty <span class="pp">|</span> Zeroes Coefficients? <span class="pp">|</span> Best When <span class="pp">|</span></span>
+<span id="cb48-957"><a href="#cb48-957" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|---|</span></span>
+<span id="cb48-958"><a href="#cb48-958" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **OLS** <span class="pp">|</span> None <span class="pp">|</span> No <span class="pp">|</span> Predictors &gt;&gt; n is not a problem; interpretability priority <span class="pp">|</span></span>
+<span id="cb48-959"><a href="#cb48-959" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Ridge** <span class="pp">|</span> L2: $\lambda \sum \beta_j^2$ <span class="pp">|</span> No <span class="pp">|</span> Multicollinearity; keep all predictors <span class="pp">|</span></span>
+<span id="cb48-960"><a href="#cb48-960" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Lasso** <span class="pp">|</span> L1: $\lambda \sum <span class="pp">|</span>\beta_j<span class="pp">|</span>$ <span class="pp">|</span> Yes <span class="pp">|</span> Many predictors; want automatic selection <span class="pp">|</span></span>
+<span id="cb48-961"><a href="#cb48-961" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Elastic Net** <span class="pp">|</span> L1 + L2 blend <span class="pp">|</span> Yes (partial) <span class="pp">|</span> Correlated predictors; want selection + stability <span class="pp">|</span></span>
+<span id="cb48-962"><a href="#cb48-962" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Polynomial** <span class="pp">|</span> Any of the above <span class="pp">|</span> Depends on model <span class="pp">|</span> Nonlinear relationships visible in scatter plots <span class="pp">|</span></span>
 <span id="cb48-963"><a href="#cb48-963" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-964"><a href="#cb48-964" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Search with cross-validation</span></span>
-<span id="cb48-965"><a href="#cb48-965" aria-hidden="true" tabindex="-1"></a>results <span class="ot">&lt;-</span> <span class="fu">tune_grid</span>(wf, <span class="at">resamples =</span> folds, <span class="at">grid =</span> grid,</span>
-<span id="cb48-966"><a href="#cb48-966" aria-hidden="true" tabindex="-1"></a>                     <span class="at">metrics =</span> <span class="fu">metric_set</span>(rmse, rsq))</span>
-<span id="cb48-967"><a href="#cb48-967" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-968"><a href="#cb48-968" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Select best penalty</span></span>
-<span id="cb48-969"><a href="#cb48-969" aria-hidden="true" tabindex="-1"></a>best <span class="ot">&lt;-</span> <span class="fu">select_best</span>(results, <span class="at">metric =</span> <span class="st">&quot;rmse&quot;</span>)</span>
-<span id="cb48-970"><a href="#cb48-970" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-971"><a href="#cb48-971" aria-hidden="true" tabindex="-1"></a><span class="co"># 5. Finalize and fit on full training data</span></span>
-<span id="cb48-972"><a href="#cb48-972" aria-hidden="true" tabindex="-1"></a>final_fit <span class="ot">&lt;-</span> <span class="fu">fit</span>(<span class="fu">finalize_workflow</span>(wf, best), <span class="at">data =</span> train)</span>
-<span id="cb48-973"><a href="#cb48-973" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb48-974"><a href="#cb48-974" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-975"><a href="#cb48-975" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb48-964"><a href="#cb48-964" aria-hidden="true" tabindex="-1"></a><span class="fu">## Tuning Workflow</span></span>
+<span id="cb48-965"><a href="#cb48-965" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-966"><a href="#cb48-966" aria-hidden="true" tabindex="-1"></a><span class="in">```r</span></span>
+<span id="cb48-967"><a href="#cb48-967" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Replace fixed penalty with tune()</span></span>
+<span id="cb48-968"><a href="#cb48-968" aria-hidden="true" tabindex="-1"></a>spec <span class="ot">&lt;-</span> <span class="fu">linear_reg</span>(<span class="at">penalty =</span> <span class="fu">tune</span>(), <span class="at">mixture =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span> <span class="fu">set_engine</span>(<span class="st">&quot;glmnet&quot;</span>)</span>
+<span id="cb48-969"><a href="#cb48-969" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-970"><a href="#cb48-970" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Build a grid of candidate penalties</span></span>
+<span id="cb48-971"><a href="#cb48-971" aria-hidden="true" tabindex="-1"></a>grid <span class="ot">&lt;-</span> <span class="fu">grid_regular</span>(<span class="fu">penalty</span>(<span class="at">range =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">4</span>, <span class="dv">1</span>)), <span class="at">levels =</span> <span class="dv">30</span>)</span>
+<span id="cb48-972"><a href="#cb48-972" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-973"><a href="#cb48-973" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Search with cross-validation</span></span>
+<span id="cb48-974"><a href="#cb48-974" aria-hidden="true" tabindex="-1"></a>results <span class="ot">&lt;-</span> <span class="fu">tune_grid</span>(wf, <span class="at">resamples =</span> folds, <span class="at">grid =</span> grid,</span>
+<span id="cb48-975"><a href="#cb48-975" aria-hidden="true" tabindex="-1"></a>                     <span class="at">metrics =</span> <span class="fu">metric_set</span>(rmse, rsq))</span>
 <span id="cb48-976"><a href="#cb48-976" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-977"><a href="#cb48-977" aria-hidden="true" tabindex="-1"></a><span class="fu"># Exercises</span></span>
-<span id="cb48-978"><a href="#cb48-978" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-979"><a href="#cb48-979" aria-hidden="true" tabindex="-1"></a><span class="fu">## ✏️ Exercise 4.1 — Ridge vs. Lasso Coefficient Behavior</span></span>
-<span id="cb48-980"><a href="#cb48-980" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-981"><a href="#cb48-981" aria-hidden="true" tabindex="-1"></a>Fit Ridge (<span class="in">`mixture = 0`</span>) and Lasso (<span class="in">`mixture = 1`</span>) with an identical, large penalty of <span class="in">`penalty = 10`</span>. Extract the coefficients from both models.</span>
-<span id="cb48-982"><a href="#cb48-982" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-983"><a href="#cb48-983" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>How many coefficients are exactly zero in each model? Does this match what you expected from the theory?</span>
-<span id="cb48-984"><a href="#cb48-984" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Pick one predictor that Lasso zeroes out but Ridge does not. Compare its Ridge coefficient magnitude to its OLS coefficient. What did Ridge do to it?</span>
-<span id="cb48-985"><a href="#cb48-985" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>In plain English, explain to a marketing manager why Lasso might be preferred over Ridge when building a customer spend model with 50+ potential predictors.</span>
-<span id="cb48-986"><a href="#cb48-986" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-987"><a href="#cb48-987" aria-hidden="true" tabindex="-1"></a><span class="in">```{r ex4-1, eval=FALSE}</span></span>
-<span id="cb48-988"><a href="#cb48-988" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span>
+<span id="cb48-977"><a href="#cb48-977" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Select best penalty</span></span>
+<span id="cb48-978"><a href="#cb48-978" aria-hidden="true" tabindex="-1"></a>best <span class="ot">&lt;-</span> <span class="fu">select_best</span>(results, <span class="at">metric =</span> <span class="st">&quot;rmse&quot;</span>)</span>
+<span id="cb48-979"><a href="#cb48-979" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-980"><a href="#cb48-980" aria-hidden="true" tabindex="-1"></a><span class="co"># 5. Finalize and fit on full training data</span></span>
+<span id="cb48-981"><a href="#cb48-981" aria-hidden="true" tabindex="-1"></a>final_fit <span class="ot">&lt;-</span> <span class="fu">fit</span>(<span class="fu">finalize_workflow</span>(wf, best), <span class="at">data =</span> train)</span>
+<span id="cb48-982"><a href="#cb48-982" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb48-983"><a href="#cb48-983" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-984"><a href="#cb48-984" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb48-985"><a href="#cb48-985" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-986"><a href="#cb48-986" aria-hidden="true" tabindex="-1"></a><span class="fu"># Exercises</span></span>
+<span id="cb48-987"><a href="#cb48-987" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-988"><a href="#cb48-988" aria-hidden="true" tabindex="-1"></a><span class="fu">## ✏️ Exercise 4.1 — Ridge vs. Lasso Coefficient Behavior</span></span>
 <span id="cb48-989"><a href="#cb48-989" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-990"><a href="#cb48-990" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb48-990"><a href="#cb48-990" aria-hidden="true" tabindex="-1"></a>Fit Ridge (<span class="in">`mixture = 0`</span>) and Lasso (<span class="in">`mixture = 1`</span>) with an identical, large penalty of <span class="in">`penalty = 10`</span>. Extract the coefficients from both models.</span>
 <span id="cb48-991"><a href="#cb48-991" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-992"><a href="#cb48-992" aria-hidden="true" tabindex="-1"></a><span class="fu">## ✏️ Exercise 4.2 — Elastic Net Mixing Parameter</span></span>
-<span id="cb48-993"><a href="#cb48-993" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-994"><a href="#cb48-994" aria-hidden="true" tabindex="-1"></a>Fit three Elastic Net models with <span class="in">`penalty = 0.1`</span> and <span class="in">`mixture`</span> values of 0.25, 0.50, and 0.75. Compare the number of nonzero coefficients and test RMSE across all three.</span>
+<span id="cb48-992"><a href="#cb48-992" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>How many coefficients are exactly zero in each model? Does this match what you expected from the theory?</span>
+<span id="cb48-993"><a href="#cb48-993" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Pick one predictor that Lasso zeroes out but Ridge does not. Compare its Ridge coefficient magnitude to its OLS coefficient. What did Ridge do to it?</span>
+<span id="cb48-994"><a href="#cb48-994" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>In plain English, explain to a marketing manager why Lasso might be preferred over Ridge when building a customer spend model with 50+ potential predictors.</span>
 <span id="cb48-995"><a href="#cb48-995" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-996"><a href="#cb48-996" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>As <span class="in">`mixture`</span> increases from 0.25 toward 0.75, what happens to the number of nonzero coefficients? Why?</span>
-<span id="cb48-997"><a href="#cb48-997" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Which <span class="in">`mixture`</span> value gives the best test RMSE? Is the difference meaningful given the standard errors you saw in the CV comparison?</span>
-<span id="cb48-998"><a href="#cb48-998" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>When would you prefer Elastic Net over pure Lasso in a marketing dataset? Give a specific example.</span>
-<span id="cb48-999"><a href="#cb48-999" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-1000"><a href="#cb48-1000" aria-hidden="true" tabindex="-1"></a><span class="in">```{r ex4-2, eval=FALSE}</span></span>
-<span id="cb48-1001"><a href="#cb48-1001" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span>
+<span id="cb48-996"><a href="#cb48-996" aria-hidden="true" tabindex="-1"></a><span class="in">```{r ex4-1, eval=FALSE}</span></span>
+<span id="cb48-997"><a href="#cb48-997" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span>
+<span id="cb48-998"><a href="#cb48-998" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-999"><a href="#cb48-999" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb48-1000"><a href="#cb48-1000" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-1001"><a href="#cb48-1001" aria-hidden="true" tabindex="-1"></a><span class="fu">## ✏️ Exercise 4.2 — Elastic Net Mixing Parameter</span></span>
 <span id="cb48-1002"><a href="#cb48-1002" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-1003"><a href="#cb48-1003" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb48-1003"><a href="#cb48-1003" aria-hidden="true" tabindex="-1"></a>Fit three Elastic Net models with <span class="in">`penalty = 0.1`</span> and <span class="in">`mixture`</span> values of 0.25, 0.50, and 0.75. Compare the number of nonzero coefficients and test RMSE across all three.</span>
 <span id="cb48-1004"><a href="#cb48-1004" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-1005"><a href="#cb48-1005" aria-hidden="true" tabindex="-1"></a><span class="fu">## ✏️ Exercise 4.3 — Polynomial Degree Selection</span></span>
-<span id="cb48-1006"><a href="#cb48-1006" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-1007"><a href="#cb48-1007" aria-hidden="true" tabindex="-1"></a>Refit the polynomial recipe with <span class="in">`degree = 3`</span> for both <span class="in">`freq_purchases`</span> and <span class="in">`tenure_months`</span>. Compare cross-validated RMSE for degree 1 (linear), degree 2, and degree 3.</span>
+<span id="cb48-1005"><a href="#cb48-1005" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>As <span class="in">`mixture`</span> increases from 0.25 toward 0.75, what happens to the number of nonzero coefficients? Why?</span>
+<span id="cb48-1006"><a href="#cb48-1006" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Which <span class="in">`mixture`</span> value gives the best test RMSE? Is the difference meaningful given the standard errors you saw in the CV comparison?</span>
+<span id="cb48-1007"><a href="#cb48-1007" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>When would you prefer Elastic Net over pure Lasso in a marketing dataset? Give a specific example.</span>
 <span id="cb48-1008"><a href="#cb48-1008" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-1009"><a href="#cb48-1009" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Does increasing from degree 2 to degree 3 improve CV RMSE? What does this suggest about the relationship between these predictors and annual spend?</span>
-<span id="cb48-1010"><a href="#cb48-1010" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Without regularization, would you expect degree 3 to overfit more or less than degree 2? Run a quick check by comparing train vs. test RMSE for the degree 3 model without Lasso (<span class="in">`mixture = 0`</span> and <span class="in">`penalty = 0.001`</span>).</span>
+<span id="cb48-1009"><a href="#cb48-1009" aria-hidden="true" tabindex="-1"></a><span class="in">```{r ex4-2, eval=FALSE}</span></span>
+<span id="cb48-1010"><a href="#cb48-1010" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span>
 <span id="cb48-1011"><a href="#cb48-1011" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-1012"><a href="#cb48-1012" aria-hidden="true" tabindex="-1"></a><span class="in">```{r ex4-3, eval=FALSE}</span></span>
-<span id="cb48-1013"><a href="#cb48-1013" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span>
-<span id="cb48-1014"><a href="#cb48-1014" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-1015"><a href="#cb48-1015" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb48-1016"><a href="#cb48-1016" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-1017"><a href="#cb48-1017" aria-hidden="true" tabindex="-1"></a><span class="fu">## ✏️ Exercise 4.4 — Tuning Elastic Net</span></span>
-<span id="cb48-1018"><a href="#cb48-1018" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-1019"><a href="#cb48-1019" aria-hidden="true" tabindex="-1"></a>The tuning example in Section 7 only tuned the <span class="in">`penalty`</span> for Lasso (<span class="in">`mixture = 1`</span> fixed). Now tune **both** <span class="in">`penalty`</span> and <span class="in">`mixture`</span> for an Elastic Net model using a regular grid with 5 levels each.</span>
+<span id="cb48-1012"><a href="#cb48-1012" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb48-1013"><a href="#cb48-1013" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-1014"><a href="#cb48-1014" aria-hidden="true" tabindex="-1"></a><span class="fu">## ✏️ Exercise 4.3 — Polynomial Degree Selection</span></span>
+<span id="cb48-1015"><a href="#cb48-1015" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-1016"><a href="#cb48-1016" aria-hidden="true" tabindex="-1"></a>Refit the polynomial recipe with <span class="in">`degree = 3`</span> for both <span class="in">`freq_purchases`</span> and <span class="in">`tenure_months`</span>. Compare cross-validated RMSE for degree 1 (linear), degree 2, and degree 3.</span>
+<span id="cb48-1017"><a href="#cb48-1017" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-1018"><a href="#cb48-1018" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Does increasing from degree 2 to degree 3 improve CV RMSE? What does this suggest about the relationship between these predictors and annual spend?</span>
+<span id="cb48-1019"><a href="#cb48-1019" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Without regularization, would you expect degree 3 to overfit more or less than degree 2? Run a quick check by comparing train vs. test RMSE for the degree 3 model without Lasso (<span class="in">`mixture = 0`</span> and <span class="in">`penalty = 0.001`</span>).</span>
 <span id="cb48-1020"><a href="#cb48-1020" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-1021"><a href="#cb48-1021" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>How many total model fits does this require across 10 folds?</span>
-<span id="cb48-1022"><a href="#cb48-1022" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>What is the best <span class="in">`penalty`</span> and <span class="in">`mixture`</span> combination by RMSE? Is the optimal <span class="in">`mixture`</span> closer to Ridge (0) or Lasso (1)?</span>
-<span id="cb48-1023"><a href="#cb48-1023" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Compare the tuned Elastic Net test RMSE to the tuned Lasso from Section 7. Is the extra complexity of tuning two parameters worth it?</span>
-<span id="cb48-1024"><a href="#cb48-1024" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-1025"><a href="#cb48-1025" aria-hidden="true" tabindex="-1"></a><span class="in">```{r ex4-4, eval=FALSE}</span></span>
-<span id="cb48-1026"><a href="#cb48-1026" aria-hidden="true" tabindex="-1"></a><span class="co"># Hint: use grid_regular(penalty(), mixture(), levels = 5)</span></span>
-<span id="cb48-1027"><a href="#cb48-1027" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span>
-<span id="cb48-1028"><a href="#cb48-1028" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-1029"><a href="#cb48-1029" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb48-1030"><a href="#cb48-1030" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-1031"><a href="#cb48-1031" aria-hidden="true" tabindex="-1"></a><span class="fu">## ✏️ Exercise 4.5 — Business Interpretation</span></span>
-<span id="cb48-1032"><a href="#cb48-1032" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-1033"><a href="#cb48-1033" aria-hidden="true" tabindex="-1"></a>Using the variable importance plot and coefficient table from the tuned Lasso:</span>
-<span id="cb48-1034"><a href="#cb48-1034" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-1035"><a href="#cb48-1035" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Identify the **three most important predictors** of annual spend. For each one, state the direction of the effect (positive or negative) and explain why it makes business sense.</span>
-<span id="cb48-1036"><a href="#cb48-1036" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Identify one predictor you expected to matter that the Lasso zeroed out. Why might the Lasso have excluded it — is it truly unimportant, or might it be correlated with another predictor that stayed in the model?</span>
-<span id="cb48-1037"><a href="#cb48-1037" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>A marketing manager asks: &quot;If I want to increase a customer&#39;s annual spend, what is the single most actionable lever based on this model?&quot; Answer using the variable importance results, being careful to distinguish between predictors the business can influence vs. those it cannot.</span>
-<span id="cb48-1038"><a href="#cb48-1038" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-1039"><a href="#cb48-1039" aria-hidden="true" tabindex="-1"></a><span class="in">```{r ex4-5, eval=FALSE}</span></span>
-<span id="cb48-1040"><a href="#cb48-1040" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span>
+<span id="cb48-1021"><a href="#cb48-1021" aria-hidden="true" tabindex="-1"></a><span class="in">```{r ex4-3, eval=FALSE}</span></span>
+<span id="cb48-1022"><a href="#cb48-1022" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span>
+<span id="cb48-1023"><a href="#cb48-1023" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-1024"><a href="#cb48-1024" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb48-1025"><a href="#cb48-1025" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-1026"><a href="#cb48-1026" aria-hidden="true" tabindex="-1"></a><span class="fu">## ✏️ Exercise 4.4 — Tuning Elastic Net</span></span>
+<span id="cb48-1027"><a href="#cb48-1027" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-1028"><a href="#cb48-1028" aria-hidden="true" tabindex="-1"></a>The tuning example in Section 7 only tuned the <span class="in">`penalty`</span> for Lasso (<span class="in">`mixture = 1`</span> fixed). Now tune **both** <span class="in">`penalty`</span> and <span class="in">`mixture`</span> for an Elastic Net model using a regular grid with 5 levels each.</span>
+<span id="cb48-1029"><a href="#cb48-1029" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-1030"><a href="#cb48-1030" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>How many total model fits does this require across 10 folds?</span>
+<span id="cb48-1031"><a href="#cb48-1031" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>What is the best <span class="in">`penalty`</span> and <span class="in">`mixture`</span> combination by RMSE? Is the optimal <span class="in">`mixture`</span> closer to Ridge (0) or Lasso (1)?</span>
+<span id="cb48-1032"><a href="#cb48-1032" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Compare the tuned Elastic Net test RMSE to the tuned Lasso from Section 7. Is the extra complexity of tuning two parameters worth it?</span>
+<span id="cb48-1033"><a href="#cb48-1033" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-1034"><a href="#cb48-1034" aria-hidden="true" tabindex="-1"></a><span class="in">```{r ex4-4, eval=FALSE}</span></span>
+<span id="cb48-1035"><a href="#cb48-1035" aria-hidden="true" tabindex="-1"></a><span class="co"># Hint: use grid_regular(penalty(), mixture(), levels = 5)</span></span>
+<span id="cb48-1036"><a href="#cb48-1036" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span>
+<span id="cb48-1037"><a href="#cb48-1037" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-1038"><a href="#cb48-1038" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb48-1039"><a href="#cb48-1039" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-1040"><a href="#cb48-1040" aria-hidden="true" tabindex="-1"></a><span class="fu">## ✏️ Exercise 4.5 — Business Interpretation</span></span>
 <span id="cb48-1041"><a href="#cb48-1041" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-1042"><a href="#cb48-1042" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb48-1042"><a href="#cb48-1042" aria-hidden="true" tabindex="-1"></a>Using the variable importance plot and coefficient table from the tuned Lasso:</span>
 <span id="cb48-1043"><a href="#cb48-1043" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-1044"><a href="#cb48-1044" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb48-1045"><a href="#cb48-1045" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-1046"><a href="#cb48-1046" aria-hidden="true" tabindex="-1"></a><span class="in">```{r session-info}</span></span>
-<span id="cb48-1047"><a href="#cb48-1047" aria-hidden="true" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span>
-<span id="cb48-1048"><a href="#cb48-1048" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal><i class="bi"></i></button></div>
+<span id="cb48-1044"><a href="#cb48-1044" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Identify the **three most important predictors** of annual spend. For each one, state the direction of the effect (positive or negative) and explain why it makes business sense.</span>
+<span id="cb48-1045"><a href="#cb48-1045" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Identify one predictor you expected to matter that the Lasso zeroed out. Why might the Lasso have excluded it — is it truly unimportant, or might it be correlated with another predictor that stayed in the model?</span>
+<span id="cb48-1046"><a href="#cb48-1046" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>A marketing manager asks: &quot;If I want to increase a customer&#39;s annual spend, what is the single most actionable lever based on this model?&quot; Answer using the variable importance results, being careful to distinguish between predictors the business can influence vs. those it cannot.</span>
+<span id="cb48-1047"><a href="#cb48-1047" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-1048"><a href="#cb48-1048" aria-hidden="true" tabindex="-1"></a><span class="in">```{r ex4-5, eval=FALSE}</span></span>
+<span id="cb48-1049"><a href="#cb48-1049" aria-hidden="true" tabindex="-1"></a><span class="co"># Your code here</span></span>
+<span id="cb48-1050"><a href="#cb48-1050" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-1051"><a href="#cb48-1051" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb48-1052"><a href="#cb48-1052" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-1053"><a href="#cb48-1053" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb48-1054"><a href="#cb48-1054" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-1055"><a href="#cb48-1055" aria-hidden="true" tabindex="-1"></a><span class="in">```{r session-info}</span></span>
+<span id="cb48-1056"><a href="#cb48-1056" aria-hidden="true" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span>
+<span id="cb48-1057"><a href="#cb48-1057" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 
