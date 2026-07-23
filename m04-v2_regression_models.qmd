@@ -15,7 +15,7 @@ format:
     code-tools: true
     theme: cosmo
     highlight-style: github
-    df-print: paged
+    df-print: kable
     embed-resources: true
 execute:
   warning: false

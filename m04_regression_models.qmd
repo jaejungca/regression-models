@@ -656,7 +656,7 @@ penalty_grid <- grid_regular(
   levels = 30
 )
 
-penalty_grid
+penalty_grid 
 ```
 
 ## Running the Tuning Search
